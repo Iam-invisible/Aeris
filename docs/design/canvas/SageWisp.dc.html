@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wisp in Sage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{--backdrop:#D9DED2;--win:#F3F4EF;--win-edge:rgba(0,0,0,.08);--page:#F4F5F0;--content:#F7F8F4;--card:#FFFFFF;--ink:#14160F;--muted:#5F6359;--faint:#9A9D93;--line:rgba(20,22,15,.08);--field:#FFFFFF;--fav:#FFFFFF;--hover:rgba(20,22,15,.05);--track:rgba(20,22,15,.08);--accent:#556348;--act-bg:#14160F;--act-fg:#FFFFFF;--focus:#556348;--cover:linear-gradient(135deg,#B9C6A8,#556348);--panel:linear-gradient(180deg,#F4F6EF 0%,#E5EADD 30%,#D4DCC8 55%,#C6D1B8 72%,#B9C6A8 100%);--panel-edge:rgba(20,22,15,.06);--p-text:#14160F;--p-soft:rgba(20,22,15,.07);--p-dec:#556348;--bar:#14160F;--tip-bg:#14160F;--tip-fg:#FFFFFF;--pbtn-bg:#FFFFFF;--pbtn-fg:#14160F;--pbtn-edge:rgba(20,22,15,.08);--stack1:#919E82;--stack2:#D1D9C4;--mini-bg:#FFFFFF;--mini-fg:#14160F;--brand:#556348;--tile-dec:#A8ABA2;--scrim:rgba(20,22,15,.12);--glass:rgba(255,255,255,.84);--glass-edge:rgba(255,255,255,.9);--webpage:#FFFFFF;--web-ink:#141414;--web-line:#EEEEEC;--web-skel:#F1F1EF;--web-muted:#5C5C58}
+a{color:inherit}
+.u{all:unset;box-sizing:border-box;cursor:pointer}
+.u:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.p{transition:transform .15s,filter .15s,background .15s}.p:active{transform:scale(.97)}
+.tab:hover{background:var(--hover)}
+.ib:hover{background:var(--hover)}
+.bar:hover{opacity:1 !important}
+@media (prefers-reduced-motion: reduce){.p{transition:none}}
+</style>
+</helmet>
+<div class="t" style="min-height:1000px;box-sizing:border-box;padding:28px 32px 40px;background:var(--backdrop);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:13px;{{vars}}">
+<div style="max-width:1376px;margin:0 auto;display:flex;flex-direction:column;gap:18px">
+
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px">
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <span style="font-size:22px;font-weight:400;letter-spacing:-0.04em">Wisp in Sage</span>
+      <span style="font-size:12px;color:var(--muted)">Click tabs, Spaces, New tab, the bars and the player.</span>
+    </div>
+    <div role="group" aria-label="Appearance" style="display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)">
+      <button class="u p" onClick="{{setLight}}" aria-pressed="{{isLight}}" style="height:30px;padding:0 18px;border-radius:999px;font-size:12px;font-weight:500;background:{{lightBg}};color:{{lightFg}}">White</button>
+      <button class="u p" onClick="{{setDark}}" aria-pressed="{{isDark}}" style="height:30px;padding:0 18px;border-radius:999px;font-size:12px;font-weight:500;background:{{darkBg}};color:{{darkFg}}">Black</button>
+    </div>
+  </div>
+
+  <div style="position:relative;height:880px;display:flex;border-radius:14px;overflow:hidden;background:var(--win);box-shadow:0 0 0 1px var(--win-edge),0 40px 80px -30px rgba(0,0,0,.45)">
+
+    <aside aria-label="Sidebar" style="width:252px;flex-shrink:0;box-sizing:border-box;padding:12px 10px;display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;align-items:center;gap:2px;height:28px">
+        <div aria-hidden="true" style="display:flex;gap:8px;padding:0 8px 0 6px"><span style="width:12px;height:12px;border-radius:999px;background:#FF5F57"></span><span style="width:12px;height:12px;border-radius:999px;background:#FEBC2E"></span><span style="width:12px;height:12px;border-radius:999px;background:#28C840"></span></div>
+        <span style="flex:1"></span>
+        <button class="u ib" aria-label="Back" style="width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button>
+        <button class="u ib" aria-label="Forward" style="width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--faint)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
+        <button class="u ib" aria-label="Reload" style="width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"></path></svg></button>
+        <button class="u ib" aria-label="Quick menu" style="width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 3L5 14h6l-1 7 8-11h-6z"></path></svg></button>
+      </div>
+
+      <button class="u p" onClick="{{openBar}}" style="height:36px;border-radius:10px;padding:0 12px;display:flex;align-items:center;gap:8px;background:var(--field);box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font-size:12px">
+        <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg>
+        <span style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left">{{address}}</span>
+      </button>
+
+      <div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:6px">
+        <sc-for list="{{favs}}" as="f" hint-placeholder-count="8">
+          <button class="u p" onClick="{{f.open}}" aria-label="{{f.name}}" title="{{f.name}}" style="height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--fav);box-shadow:inset 0 0 0 1px var(--line)">
+            <span aria-hidden="true" style="width:20px;height:20px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:{{f.tint}};color:{{f.ink}}">{{f.initial}}</span>
+          </button>
+        </sc-for>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:2px">
+        <sc-for list="{{pinned}}" as="t" hint-placeholder-count="2">
+          <button class="u tab" onClick="{{t.pick}}" aria-pressed="{{t.selected}}" style="height:34px;border-radius:9px;padding:0 10px;display:flex;align-items:center;gap:10px;font-size:13px;background:{{t.bg}};box-shadow:{{t.shadow}};font-weight:{{t.weight}}">
+            <span aria-hidden="true" style="width:16px;height:16px;border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;background:{{t.tint}};color:{{t.ink}}">{{t.initial}}</span>
+            <span style="flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{t.name}}</span>
+          </button>
+        </sc-for>
+        <span aria-hidden="true" style="height:1px;margin:6px 10px;background:var(--line)"></span>
+        <button class="u tab" onClick="{{openBar}}" style="height:34px;border-radius:9px;padding:0 10px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+          <span style="flex:1;text-align:left">New tab</span>
+          <span style="font-size:11px;color:var(--faint)">⌘T</span>
+        </button>
+        <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+          <button class="u tab" onClick="{{t.pick}}" aria-pressed="{{t.selected}}" style="height:34px;border-radius:9px;padding:0 10px;display:flex;align-items:center;gap:10px;font-size:13px;background:{{t.bg}};box-shadow:{{t.shadow}};font-weight:{{t.weight}}">
+            <span aria-hidden="true" style="width:16px;height:16px;border-radius:5px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;background:{{t.tint}};color:{{t.ink}}">{{t.initial}}</span>
+            <span style="flex:1;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{t.name}}</span>
+            <sc-if value="{{t.asleep}}" hint-placeholder-val="{{false}}"><span style="font-size:10px;color:var(--faint)">asleep</span></sc-if>
+          </button>
+        </sc-for>
+      </div>
+
+      <span style="flex:1"></span>
+
+      <div style="border-radius:12px;padding:12px;display:flex;align-items:center;gap:10px;color:var(--p-text);background:var(--panel)">
+        <span aria-hidden="true" style="width:36px;height:36px;border-radius:8px;flex-shrink:0;background:var(--cover)"></span>
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+          <span style="font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Low tide</span>
+          <span style="font-size:11px;opacity:.75">Focus mix</span>
+        </div>
+        <button class="u p" onClick="{{togglePlay}}" aria-label="{{playLabel}}" style="width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:var(--pbtn-bg);color:var(--pbtn-fg)">
+          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="{{playIcon}}"></path></svg>
+        </button>
+      </div>
+
+      <div style="padding:2px 6px;display:flex;flex-direction:column;gap:6px">
+        <div style="display:flex;justify-content:space-between;font-size:11px"><span style="color:var(--muted)">Memory</span><span>{{memLabel}}</span></div>
+        <div aria-hidden="true" style="height:4px;border-radius:999px;background:var(--track)"><div style="height:4px;border-radius:999px;width:{{memPct}};background:var(--accent)"></div></div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:4px;padding-top:2px">
+        <nav aria-label="Spaces" style="flex:1;display:flex;align-items:center;gap:4px">
+          <sc-for list="{{spaces}}" as="s" hint-placeholder-count="4">
+            <button class="u p" onClick="{{s.pick}}" aria-pressed="{{s.selected}}" aria-label="{{s.name}}" title="{{s.name}}" style="height:26px;min-width:26px;padding:{{s.pad}};border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;font-weight:500;background:{{s.bg}};color:{{s.fg}}">
+              <span aria-hidden="true" style="width:7px;height:7px;border-radius:999px;background:{{s.dot}}"></span>{{s.label}}
+            </button>
+          </sc-for>
+        </nav>
+        <button class="u ib" aria-label="Settings" style="width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--muted)"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"></path></svg></button>
+      </div>
+    </aside>
+
+    <main style="position:relative;flex:1;min-width:0;padding:8px 8px 8px 0;display:flex">
+      <div style="position:relative;flex:1;min-width:0;border-radius:12px;overflow:hidden;background:var(--content);box-shadow:0 0 0 1px var(--line),0 2px 10px rgba(0,0,0,.06)">
+        <sc-if value="{{isStart}}" hint-placeholder-val="{{true}}">
+          <div style="height:100%;box-sizing:border-box;padding:44px 48px;display:flex;flex-direction:column;gap:22px;overflow:auto">
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <span style="font-size:12px;color:var(--muted)">{{greetLine}}</span>
+              <h1 style="margin:0;font-size:44px;font-weight:400;letter-spacing:-0.05em;line-height:1">{{greeting}}</h1>
+            </div>
+            <button class="u p" onClick="{{openBar}}" style="max-width:640px;height:48px;border-radius:999px;padding:0 8px 0 18px;display:flex;align-items:center;gap:10px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line),0 6px 20px -12px rgba(0,0,0,.25);color:var(--muted);font-size:14px">
+              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+              <span style="flex:1;text-align:left">Search, open a site, or type / for tools</span>
+              <span style="height:32px;padding:0 12px;border-radius:999px;display:flex;align-items:center;font-size:11px;font-weight:500;background:var(--act-bg);color:var(--act-fg)">⌘T</span>
+            </button>
+
+            <div style="display:flex;flex-wrap:wrap;gap:8px">
+              <section style="flex:1.5 1 420px;min-width:0;box-sizing:border-box;padding:18px;border-radius:12px;color:var(--p-text);background:var(--panel);box-shadow:inset 0 0 0 1px var(--panel-edge);display:flex;flex-direction:column;gap:12px">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                  <div style="display:flex;flex-direction:column;gap:6px">
+                    <h2 style="margin:0;font-size:12px;font-weight:500">Trackers blocked</h2>
+                    <p style="margin:0;font-size:32px;font-weight:400;letter-spacing:-0.04em;line-height:1">{{blocked}}<span style="color:var(--p-dec)"> this month</span></p>
+                  </div>
+                  <span style="font-size:10px;padding:4px 10px;border-radius:999px;background:var(--p-soft)">30 days</span>
+                </div>
+                <div style="position:relative;height:96px;display:flex;align-items:flex-end;gap:2px">
+                  <sc-for list="{{bars}}" as="b" hint-placeholder-count="30">
+                    <button class="u bar" onClick="{{b.pick}}" aria-label="{{b.label}}" aria-pressed="{{b.selected}}" style="flex:1;height:{{b.h}};border-radius:2px 2px 0 0;background:var(--bar);opacity:{{b.o}}"></button>
+                  </sc-for>
+                  <div style="position:absolute;top:-8px;left:{{tipBox}};transform:translateX(-50%);padding:6px 9px;border-radius:8px;background:var(--tip-bg);color:var(--tip-fg);font-size:12px;white-space:nowrap;box-shadow:0 6px 16px rgba(0,0,0,.22)">{{tip}}</div>
+                </div>
+              </section>
+              <section style="flex:1 1 280px;min-width:0;box-sizing:border-box;padding:18px 18px 0;border-radius:12px;color:var(--p-text);background:var(--panel);box-shadow:inset 0 0 0 1px var(--panel-edge);display:flex;flex-direction:column;gap:12px;overflow:hidden">
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <h2 style="margin:0;font-size:12px;font-weight:500">Memory in use</h2>
+                  <p style="margin:0;font-size:32px;font-weight:400;letter-spacing:-0.04em;line-height:1">{{memMain}}<span style="color:var(--p-dec)">{{memTail}} GB</span></p>
+                </div>
+                <div style="display:flex;gap:6px">
+                  <button class="u p" onClick="{{sleepAll}}" style="flex:1;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;background:var(--pbtn-bg);color:var(--pbtn-fg);box-shadow:inset 0 0 0 1px var(--pbtn-edge)">{{sleepLabel}}</button>
+                  <button class="u p" onClick="{{openBar}}" style="flex:1;height:32px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;background:var(--pbtn-bg);color:var(--pbtn-fg);box-shadow:inset 0 0 0 1px var(--pbtn-edge)">New tab</button>
+                </div>
+                <div style="position:relative;margin-top:auto;height:64px">
+                  <div aria-hidden="true" style="position:absolute;left:36px;right:36px;top:0;height:30px;border-radius:10px 10px 0 0;background:var(--stack1)"></div>
+                  <div aria-hidden="true" style="position:absolute;left:18px;right:18px;top:9px;height:30px;border-radius:10px 10px 0 0;background:var(--stack2)"></div>
+                  <div style="position:absolute;left:0;right:0;top:20px;bottom:0;border-radius:10px 10px 0 0;background:var(--mini-bg);color:var(--mini-fg);padding:0 14px;display:flex;align-items:center;justify-content:space-between">
+                    <span style="font-size:11px">{{asleep}} tabs asleep</span>
+                    <span style="font-weight:800;font-style:italic;font-size:15px;color:var(--brand)">WISP</span>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:8px">
+              <sc-for list="{{tiles}}" as="k" hint-placeholder-count="4">
+                <button class="u p" onClick="{{k.open}}" style="box-sizing:border-box;padding:14px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:10px;text-align:left">
+                  <span style="font-size:12px;font-weight:500">{{k.name}}</span>
+                  <span style="font-size:24px;font-weight:400;letter-spacing:-0.04em;line-height:1">{{k.main}}<span style="color:var(--tile-dec)">{{k.tail}}</span></span>
+                  <span style="font-size:10px;color:var(--muted)">{{k.note}}</span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{isPage}}" hint-placeholder-val="{{false}}">
+          <div style="height:100%;box-sizing:border-box;background:var(--webpage);color:var(--web-ink);display:flex;flex-direction:column">
+            <div style="height:52px;flex-shrink:0;display:flex;align-items:center;gap:12px;padding:0 28px;border-bottom:1px solid var(--web-line)">
+              <span aria-hidden="true" style="width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:{{pageTint}};color:{{pageInk}}">{{pageInitial}}</span>
+              <span style="font-weight:600">{{pageName}}</span>
+              <span style="flex:1"></span>
+              <span aria-hidden="true" style="width:64px;height:8px;border-radius:4px;background:var(--web-skel)"></span>
+              <span aria-hidden="true" style="width:48px;height:8px;border-radius:4px;background:var(--web-skel)"></span>
+            </div>
+            <div style="padding:48px 64px;max-width:720px;display:flex;flex-direction:column;gap:18px">
+              <span style="font-size:12px;color:var(--web-muted)">{{pageSite}}</span>
+              <h2 style="margin:0;font-size:34px;font-weight:600;letter-spacing:-0.03em;line-height:1.1">{{pageName}}</h2>
+              <p style="margin:0;font-size:15px;line-height:1.6;color:var(--web-muted)">A stand-in for the website. Wisp leaves the page alone: Sage lives in the window around it, the sidebar, the start page and Wisp's own screens.</p>
+              <div aria-hidden="true" style="height:220px;border-radius:12px;background:var(--web-skel)"></div>
+              <div aria-hidden="true" style="display:flex;flex-direction:column;gap:10px"><span style="height:10px;border-radius:5px;background:var(--web-skel)"></span><span style="height:10px;width:88%;border-radius:5px;background:var(--web-skel)"></span><span style="height:10px;width:70%;border-radius:5px;background:var(--web-skel)"></span></div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+
+      <sc-if value="{{barOpen}}" hint-placeholder-val="{{false}}">
+        <div style="position:absolute;inset:8px 8px 8px 0;border-radius:12px;display:flex;justify-content:center;align-items:flex-start;padding-top:110px;background:var(--scrim);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)">
+          <button class="u" onClick="{{closeBar}}" aria-label="Close" style="position:absolute;inset:0"></button>
+          <div role="dialog" aria-label="Command bar" style="position:relative;width:580px;max-width:calc(100% - 40px);border-radius:18px;overflow:hidden;background:var(--glass);backdrop-filter:blur(30px) saturate(1.4);-webkit-backdrop-filter:blur(30px) saturate(1.4);box-shadow:inset 0 0 0 1px var(--glass-edge),0 30px 60px -20px rgba(0,0,0,.45)">
+            <div style="height:56px;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid var(--line)">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+              <input aria-label="Search or type a URL" placeholder="Search or type a URL" style="all:unset;flex:1;font-size:16px;color:var(--ink)">
+              <span style="font-size:11px;padding:3px 8px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted)">esc</span>
+            </div>
+            <div style="padding:8px;display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 10px">Suggestions</span>
+              <sc-for list="{{suggestions}}" as="g" hint-placeholder-count="4">
+                <button class="u tab" onClick="{{g.open}}" style="height:42px;border-radius:10px;padding:0 10px;display:flex;align-items:center;gap:12px;font-size:13px;background:{{g.bg}}">
+                  <span aria-hidden="true" style="width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;background:{{g.tint}};color:{{g.ink}}">{{g.initial}}</span>
+                  <span style="flex:1;text-align:left">{{g.name}}</span>
+                  <span style="font-size:11px;color:var(--muted)">{{g.kind}}</span>
+                </button>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+    </main>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+const P = { name: 'Sage', pale: '#F4F6EF', mid: '#B9C6A8', deep: '#556348', darkest: '#0A0D09', darkMid: '#5A6B4E', glow: '#CFDBBF' };
+function rgbOf(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function hexOf(c) { return '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('').toUpperCase(); }
+function mix(a, b, t) { const x = rgbOf(a), y = rgbOf(b); return hexOf(x.map((v, i) => v + (y[i] - v) * t)); }
+function alpha(h, a) { const c = rgbOf(h); return 'rgba(' + c.join(',') + ',' + a + ')'; }
+function grad(a, b) { return 'linear-gradient(180deg,' + a + ' 0%,' + mix(a, b, 0.25) + ' 30%,' + mix(a, b, 0.55) + ' 55%,' + mix(a, b, 0.78) + ' 72%,' + b + ' 100%)'; }
+const TINTS = {
+  light: [['#E7F0E4', '#3E5A35'], ['#F3ECE1', '#7A5A24'], ['#E6ECF4', '#2E4A6E'], ['#F1E6EC', '#6E3550'], ['#ECEDEA', '#45484E']],
+  dark: [['rgba(207,219,191,.14)', '#CFDBBF'], ['rgba(230,206,158,.14)', '#E6CE9E'], ['rgba(195,207,234,.14)', '#C3CFEA'], ['rgba(224,188,210,.14)', '#E0BCD2'], ['rgba(255,255,255,.08)', '#D6D6D6']]
+};
+function themeFor(p, mode) {
+  if (mode === 'dark') {
+    const ink = '#F2F3EE';
+    return {
+      backdrop: '#050605', win: mix('#121212', p.darkest, 0.5), 'win-edge': 'rgba(255,255,255,.08)', page: mix('#0A0A0A', p.darkest, 0.5), content: mix('#0E0E0E', p.darkest, 0.5), card: mix('#191919', p.darkest, 0.3),
+      ink, muted: '#A3A69C', faint: '#6F7268', line: 'rgba(255,255,255,.07)', field: 'rgba(255,255,255,.06)', fav: 'rgba(255,255,255,.05)', hover: 'rgba(255,255,255,.05)', track: 'rgba(255,255,255,.1)', accent: p.glow,
+      'act-bg': p.glow, 'act-fg': '#14160F', focus: p.glow, cover: 'linear-gradient(135deg,' + p.glow + ',' + p.darkMid + ')',
+      panel: grad(p.darkest, p.darkMid), 'panel-edge': alpha(p.glow, 0.12), 'p-text': '#FFFFFF', 'p-soft': 'rgba(255,255,255,.12)', 'p-dec': p.glow, bar: mix(p.glow, '#FFFFFF', 0.35),
+      'tip-bg': p.pale, 'tip-fg': '#14160F', 'pbtn-bg': p.pale, 'pbtn-fg': '#14160F', 'pbtn-edge': 'transparent',
+      stack1: p.darkMid, stack2: mix(p.darkMid, p.glow, 0.45), 'mini-bg': p.pale, 'mini-fg': '#14160F', brand: p.darkMid, 'tile-dec': '#6F7268',
+      scrim: 'rgba(0,0,0,.35)', glass: 'rgba(24,27,22,.84)', 'glass-edge': 'rgba(255,255,255,.08)',
+      webpage: '#161616', 'web-ink': '#EEEEEE', 'web-line': '#262626', 'web-skel': '#232323', 'web-muted': '#A7A7A7'
+    };
+  }
+  const ink = '#14160F';
+  return {
+    backdrop: mix('#E4E6E0', p.mid, 0.25), win: mix('#F1F2EE', p.pale, 0.6), 'win-edge': 'rgba(0,0,0,.08)', page: mix('#F4F4F2', p.pale, 0.55), content: mix('#FAFAF8', p.pale, 0.5), card: '#FFFFFF',
+    ink, muted: '#5F6359', faint: '#9A9D93', line: 'rgba(20,22,15,.08)', field: '#FFFFFF', fav: '#FFFFFF', hover: 'rgba(20,22,15,.05)', track: 'rgba(20,22,15,.08)', accent: p.deep,
+    'act-bg': ink, 'act-fg': '#FFFFFF', focus: p.deep, cover: 'linear-gradient(135deg,' + p.mid + ',' + p.deep + ')',
+    panel: grad(p.pale, p.mid), 'panel-edge': 'rgba(20,22,15,.06)', 'p-text': ink, 'p-soft': 'rgba(20,22,15,.07)', 'p-dec': p.deep, bar: ink,
+    'tip-bg': ink, 'tip-fg': '#FFFFFF', 'pbtn-bg': '#FFFFFF', 'pbtn-fg': ink, 'pbtn-edge': 'rgba(20,22,15,.08)',
+    stack1: mix(p.mid, p.deep, 0.4), stack2: mix(p.pale, p.mid, 0.6), 'mini-bg': '#FFFFFF', 'mini-fg': ink, brand: p.deep, 'tile-dec': '#A8ABA2',
+    scrim: 'rgba(20,22,15,.12)', glass: 'rgba(255,255,255,.84)', 'glass-edge': 'rgba(255,255,255,.9)',
+    webpage: '#FFFFFF', 'web-ink': '#141414', 'web-line': '#EEEEEC', 'web-skel': '#F1F1EF', 'web-muted': '#5C5C58'
+  };
+}
+const SPACES = [
+  { name: 'Personal', dot: ['#556348', '#CFDBBF'], greeting: 'Good evening.', tabs: [['Inbox', 'mail.example.com', 2], ['Low tide · Focus mix', 'music.example.com', 0], ['Weekend recipes', 'cooking.example.com', 1], ['Photo library', 'photos.example.com', 3]] },
+  { name: 'Work', dot: ['#3F505B', '#C9D3D9'], greeting: 'Back to work.', tabs: [['Design review', 'figma.example.com', 2], ['Roadmap', 'docs.example.com', 0], ['Pull request #128', 'code.example.com', 4], ['Team chat', 'chat.example.com', 3]] },
+  { name: 'Study', dot: ['#5E4C70', '#D8CBE4'], greeting: 'Ready to focus?', tabs: [['Linear algebra notes', 'notes.example.com', 3], ['WebKit docs', 'webkit.org', 2], ['Essay draft', 'docs.example.com', 1]] },
+  { name: 'Travel', dot: ['#8A4B31', '#EBC2AC'], greeting: 'Where to next?', tabs: [['Flights to Lisbon', 'travel.example.com', 1], ['Hotel shortlist', 'stays.example.com', 3], ['City map', 'maps.example.com', 0]] }
+];
+const PINNED = [['Calendar', 'calendar.example.com', 0], ['Notes', 'notes.example.com', 1]];
+const FAVS = [['Mail', 0], ['Calendar', 2], ['Music', 0], ['Docs', 2], ['Photos', 3], ['Maps', 1], ['News', 4], ['Shop', 1]];
+const SUGGEST = [['Reading list', 'Wisp', 0], ['webkit.org', 'History', 2], ['Weather today', 'Search', 1], ['Clean up tabs', 'Tool', 4]];
+const SERIES = [41, 55, 38, 62, 70, 48, 52, 66, 80, 59, 44, 71, 77, 63, 58, 85, 90, 72, 61, 68, 94, 79, 66, 73, 88, 97, 70, 64, 82, 91];
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const mode = st.mode || 'light';
+    const th = themeFor(P, mode);
+    const tints = TINTS[mode];
+    const ti = (i) => tints[i % tints.length];
+    const si = st.space || 0;
+    const sp = SPACES[si];
+    const extra = (st.extra && st.extra[si]) || [];
+    const list = [['New tab', 'wisp://start', -1]].concat(sp.tabs, extra);
+    const active = st.active && (list.some((t) => t[0] === st.active) || PINNED.some((t) => t[0] === st.active)) ? st.active : 'New tab';
+    const asleepAll = !!st.sleep;
+    const sel = (on) => ({ bg: on ? (mode === 'dark' ? 'rgba(255,255,255,.09)' : '#FFFFFF') : 'transparent', shadow: on && mode !== 'dark' ? '0 1px 2px rgba(0,0,0,.08),inset 0 0 0 1px rgba(0,0,0,.04)' : 'none', weight: on ? 500 : 400 });
+    const row = (t) => {
+      const on = t[0] === active;
+      const isNew = t[2] < 0;
+      const tint = isNew ? [th['act-bg'], th['act-fg']] : ti(t[2]);
+      return { name: t[0], initial: isNew ? 'w' : t[0][0], tint: tint[0], ink: tint[1], selected: on, asleep: asleepAll && !on && !isNew, pick: () => this.setState({ active: t[0], bar: false }), ...sel(on) };
+    };
+    const awake = asleepAll ? 1 : list.length - 1;
+    const mem = 0.32 + awake * 0.37;
+    const memStr = mem.toFixed(2);
+    const day = st.day == null ? 25 : st.day;
+    const max = Math.max.apply(null, SERIES);
+    const cur = list.concat(PINNED).find((t) => t[0] === active);
+    const openTab = (name, site, tint) => {
+      if (list.some((t) => t[0] === name)) { this.setState({ active: name, bar: false }); return; }
+      const ex = Object.assign({}, st.extra || {});
+      ex[si] = (ex[si] || []).concat([[name, site, tint]]);
+      this.setState({ extra: ex, active: name, bar: false });
+    };
+    const total = SERIES.reduce((a, v) => a + v, 0) * 7;
+    return {
+      vars: Object.keys(th).map((k) => '--' + k + ':' + th[k]).join(';'),
+      isLight: mode === 'light', isDark: mode === 'dark',
+      setLight: () => this.setState({ mode: 'light' }), setDark: () => this.setState({ mode: 'dark' }),
+      lightBg: mode === 'light' ? th['act-bg'] : 'transparent', lightFg: mode === 'light' ? th['act-fg'] : th.ink,
+      darkBg: mode === 'dark' ? th['act-bg'] : 'transparent', darkFg: mode === 'dark' ? th['act-fg'] : th.ink,
+      address: cur && cur[2] >= 0 ? cur[1] : 'Search or type a URL',
+      favs: FAVS.map((f) => ({ name: f[0], initial: f[0][0], tint: ti(f[1])[0], ink: ti(f[1])[1], open: () => openTab(f[0], f[0].toLowerCase() + '.example.com', f[1]) })),
+      pinned: PINNED.map(row), tabs: list.map(row),
+      openBar: () => this.setState({ bar: true }), closeBar: () => this.setState({ bar: false }), barOpen: !!st.bar,
+      suggestions: SUGGEST.map((g, i) => ({ name: g[0], kind: g[1], initial: g[0][0].toUpperCase(), tint: ti(g[2])[0], ink: ti(g[2])[1], bg: i === 0 ? th.hover : 'transparent', open: () => openTab(g[0], g[0].includes('.') ? g[0] : 'wisp://' + g[0].toLowerCase().replace(/ /g, '-'), g[2]) })),
+      playing: st.play !== false, togglePlay: () => this.setState({ play: st.play === false }),
+      playLabel: st.play === false ? 'Play' : 'Pause', playIcon: st.play === false ? 'M8 5v14l11-7z' : 'M7 5h4v14H7zM13 5h4v14h-4z',
+      memLabel: memStr + ' GB of 4 GB', memPct: Math.round((mem / 4) * 100) + '%',
+      spaces: SPACES.map((s, i) => ({ name: s.name, label: i === si ? s.name : '', pad: i === si ? '0 10px' : '0', selected: i === si, bg: i === si ? th.hover : 'transparent', fg: th.ink, dot: s.dot[mode === 'dark' ? 1 : 0], pick: () => this.setState({ space: i, active: 'New tab', bar: false }) })),
+      isStart: active === 'New tab', isPage: active !== 'New tab',
+      greetLine: 'Saturday, 19 December · 7:42 pm', greeting: sp.greeting,
+      blocked: total.toLocaleString('en-US'),
+      bars: SERIES.map((v, i) => ({ h: Math.round(16 + (v / max) * 80) + '%', o: i === day ? 1 : 0.8, selected: i === day, label: (29 - i) + ' days ago: ' + v * 7 + ' blocked', pick: () => this.setState({ day: i }) })),
+      tipBox: Math.min(86, Math.max(14, ((day + 0.5) / SERIES.length) * 100)).toFixed(2) + '%',
+      tip: (SERIES[day] * 7).toLocaleString('en-US') + ' · ' + (day === 29 ? 'today' : (29 - day) + 'd ago'),
+      memMain: memStr.split('.')[0], memTail: '.' + memStr.split('.')[1],
+      sleepAll: () => this.setState({ sleep: !asleepAll }), sleepLabel: asleepAll ? 'Wake tabs' : 'Sleep tabs',
+      asleep: asleepAll ? list.length - 2 : 0,
+      tiles: [
+        { name: 'Reading list', main: '12', tail: ' saved', note: '3 added today', open: () => openTab('Reading list', 'wisp://reading-list', 0) },
+        { name: 'Downloads', main: '3', tail: '.40 GB', note: 'All finished', open: () => openTab('Downloads', 'wisp://downloads', 2) },
+        { name: 'Focus today', main: '1h', tail: ' 05m', note: '20 min more than usual', open: () => openTab('Focus', 'wisp://focus', 1) },
+        { name: 'Notes', main: '28', tail: '', note: '2 linked to pages', open: () => openTab('Notes', 'notes.example.com', 1) }
+      ],
+      pageName: cur ? cur[0] : '', pageSite: cur ? cur[1] : '', pageInitial: cur ? cur[0][0] : '',
+      pageTint: cur ? ti(Math.max(0, cur[2]))[0] : '', pageInk: cur ? ti(Math.max(0, cur[2]))[1] : ''
+    };
+  }
+}
+</script>
+</body>
+</html>

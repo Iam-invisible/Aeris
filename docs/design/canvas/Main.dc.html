@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Haze: pick a core colour</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:wght@300..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@100..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#55555C}a:hover{color:#0A0A0B}
+.sw{all:unset;cursor:pointer;box-sizing:border-box}
+.sw:focus-visible{outline:2px solid #0A0A0B;outline-offset:2px}
+@keyframes drift{from{transform:translate(-24px,12px) scale(.94)}to{transform:translate(24px,-12px) scale(1.06)}}
+.blob{animation:drift 16s ease-in-out infinite alternate}
+.blob2{animation-duration:21s;animation-delay:-6s}
+.hv{transition:filter .15s,transform .15s}.hv:hover{filter:brightness(1.07)}.hv:active{transform:scale(.97)}
+.tab:hover{filter:brightness(1.1)}
+.knob{transition:left .2s ease}
+@media (prefers-reduced-motion: reduce){.blob{animation:none}.knob,.hv{transition:none}}
+</style>
+</helmet>
+<div style="width:1440px;height:1500px;box-sizing:border-box;padding:72px;background:#F6F6F7;color:#0A0A0B;font-family:'Mona Sans',system-ui,sans-serif;display:flex;flex-direction:column;gap:56px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px">
+    <div style="display:flex;flex-direction:column;gap:14px;max-width:780px">
+      <p style="margin:0;font-family:'Martian Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#5C5C63">Wisp design language · draft 3</p>
+      <h1 style="margin:0;font-size:72px;line-height:1;font-weight:600;letter-spacing:-0.035em;font-stretch:115%">Haze</h1>
+      <p style="margin:0;font-size:20px;line-height:1.5;color:#45454B">One core colour, a true black and a clean white. Colour lives in the haze behind the glass and in one accent per screen. Everything else is ink on white.</p>
+    </div>
+    <div role="group" aria-label="Preview appearance" style="display:flex;gap:4px;padding:4px;border-radius:999px;background:#E9E9EC">
+      <button class="sw" onClick="{{setLight}}" aria-pressed="{{isLight}}" style="display:flex;align-items:center;height:40px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:500;background:{{lightBg}};box-shadow:{{lightShadow}}">Light</button>
+      <button class="sw" onClick="{{setDark}}" aria-pressed="{{dark}}" style="display:flex;align-items:center;height:40px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:500;background:{{darkBg}};box-shadow:{{darkShadow}}">Dark</button>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:56px;align-items:flex-start">
+    <div style="width:560px;flex-shrink:0;display:flex;flex-direction:column;gap:36px">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <h2 style="margin:0;font-size:17px;font-weight:600;letter-spacing:-0.01em">Core colour</h2>
+          <span style="font-size:13px;color:#5C5C63">24 options in 4 moods · our pick is Klein</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:20px">
+          <sc-for list="{{families}}" as="f" hint-placeholder-count="4">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;align-items:baseline;gap:10px">
+                <span style="font-family:'Martian Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase">{{f.name}}</span>
+                <span style="font-size:12px;color:#5C5C63">{{f.note}}</span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px">
+                <sc-for list="{{f.colors}}" as="item" hint-placeholder-count="6">
+                  <button class="sw" onClick="{{item.pick}}" aria-pressed="{{item.selected}}" style="display:flex;align-items:center;gap:10px;height:56px;padding:0 12px;border-radius:14px;background:#FFFFFF;box-shadow:{{item.ring}}">
+                    <span aria-hidden="true" style="width:28px;height:28px;border-radius:999px;flex-shrink:0;background:{{item.hex}};box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)"></span>
+                    <span style="display:flex;flex-direction:column;gap:2px;min-width:0">
+                      <span style="font-size:14px;font-weight:600;white-space:nowrap">{{item.name}}</span>
+                      <span style="font-family:'Martian Mono',monospace;font-size:11px;color:#5C5C63">{{item.hex}}</span>
+                    </span>
+                  </button>
+                </sc-for>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <h2 style="margin:0;font-size:17px;font-weight:600;letter-spacing:-0.01em">Black</h2>
+        <div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:8px">
+          <sc-for list="{{blacks}}" as="item" hint-placeholder-count="4">
+            <button class="sw" onClick="{{item.pick}}" aria-pressed="{{item.selected}}" style="display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:14px;background:#FFFFFF;box-shadow:{{item.ring}}">
+              <span aria-hidden="true" style="height:40px;border-radius:8px;background:{{item.hex}}"></span>
+              <span style="font-size:13px;font-weight:600">{{item.name}}</span>
+              <span style="font-family:'Martian Mono',monospace;font-size:11px;color:#5C5C63">{{item.hex}}</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <h2 style="margin:0;font-size:17px;font-weight:600;letter-spacing:-0.01em">White</h2>
+        <div style="display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:8px">
+          <sc-for list="{{whites}}" as="item" hint-placeholder-count="4">
+            <button class="sw" onClick="{{item.pick}}" aria-pressed="{{item.selected}}" style="display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:14px;background:#FFFFFF;box-shadow:{{item.ring}}">
+              <span aria-hidden="true" style="height:40px;border-radius:8px;background:{{item.hex}};box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)"></span>
+              <span style="font-size:13px;font-weight:600">{{item.name}}</span>
+              <span style="font-family:'Martian Mono',monospace;font-size:11px;color:#5C5C63">{{item.hex}}</span>
+            </button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:20px">
+      <div style="display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:20px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E3E6">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <span style="font-family:'Martian Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase">Typeface</span>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <sc-for list="{{fonts}}" as="item" hint-placeholder-count="8">
+              <button class="sw hv" onClick="{{item.pick}}" aria-pressed="{{item.selected}}" style="display:flex;align-items:center;height:36px;padding:0 14px;border-radius:999px;font-size:14px;font-weight:600;font-family:{{item.display}};font-stretch:{{item.stretch}};background:{{item.bg}};color:{{item.fg}}">{{item.name}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <span style="font-family:'Martian Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase">Glass</span>
+          <div role="group" aria-label="Glass strength" style="display:flex;gap:4px;padding:4px;border-radius:999px;background:#F0F0F2">
+            <sc-for list="{{glasses}}" as="item" hint-placeholder-count="3">
+              <button class="sw" onClick="{{item.pick}}" aria-pressed="{{item.selected}}" style="display:flex;align-items:center;height:32px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:600;background:{{item.bg}};box-shadow:{{item.shadow}}">{{item.name}}</button>
+            </sc-for>
+          </div>
+          <span style="font-size:13px;color:#5C5C63">{{glassNote}}</span>
+        </div>
+      </div>
+
+      <div style="position:relative;height:720px;border-radius:28px;overflow:hidden;background:{{bg}};box-shadow:0 1px 0 rgba(0,0,0,.04),0 30px 60px -30px rgba(0,0,0,.25)">
+        <div class="blob" aria-hidden="true" style="position:absolute;width:460px;height:460px;left:-80px;top:-60px;border-radius:999px;background:{{core}};filter:blur(90px);opacity:{{hazeA}}"></div>
+        <div class="blob blob2" aria-hidden="true" style="position:absolute;width:380px;height:380px;right:-90px;bottom:-40px;border-radius:999px;background:{{core}};filter:blur(100px);opacity:{{hazeB}}"></div>
+        <div class="blob" aria-hidden="true" style="position:absolute;width:300px;height:300px;left:300px;top:260px;border-radius:999px;background:{{fg}};filter:blur(110px);opacity:.08"></div>
+
+        <div style="position:absolute;inset:40px;border-radius:22px;overflow:hidden;display:flex;background:{{glass}};backdrop-filter:{{blur}};-webkit-backdrop-filter:{{blur}};box-shadow:inset 0 0 0 1px {{edge}},0 24px 48px -24px rgba(0,0,0,.35);color:{{fg}};font-family:{{font}}">
+          <div style="width:200px;flex-shrink:0;box-sizing:border-box;padding:18px 12px;display:flex;flex-direction:column;gap:14px;background:{{side}}">
+            <div aria-hidden="true" style="display:flex;gap:8px;padding:2px 6px">
+              <span style="width:12px;height:12px;border-radius:999px;background:{{dot}}"></span>
+              <span style="width:12px;height:12px;border-radius:999px;background:{{dot}}"></span>
+              <span style="width:12px;height:12px;border-radius:999px;background:{{dot}}"></span>
+            </div>
+            <div style="height:34px;border-radius:10px;display:flex;align-items:center;padding:0 10px;font-family:'Martian Mono',monospace;font-size:11px;background:{{field}};color:{{muted}};white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{address}}</div>
+            <div style="display:flex;flex-direction:column;gap:2px">
+              <sc-for list="{{tabs}}" as="t" hint-placeholder-count="5">
+                <button class="sw tab" onClick="{{t.pick}}" aria-pressed="{{t.selected}}" style="display:flex;align-items:center;gap:10px;height:34px;padding:0 10px;border-radius:10px;font-size:13px;font-weight:{{t.weight}};background:{{t.bg}};box-shadow:{{t.shadow}};color:{{t.color}}">
+                  <span aria-hidden="true" style="width:{{t.mark}};height:{{t.mark}};border-radius:{{t.markRadius}};flex-shrink:0;background:{{t.markBg}}"></span>{{t.name}}
+                </button>
+              </sc-for>
+            </div>
+          </div>
+
+          <div style="flex:1;min-width:0;box-sizing:border-box;padding:48px 28px;display:flex;flex-direction:column;align-items:center;gap:26px">
+            <sc-if value="{{isNew}}" hint-placeholder-val="{{true}}">
+              <p style="margin:0;font-size:52px;font-weight:600;letter-spacing:-0.045em;line-height:1;font-family:{{display}};font-stretch:{{stretch}}">wisp</p>
+              <div style="width:100%;height:52px;box-sizing:border-box;border-radius:16px;display:flex;align-items:center;gap:10px;padding:0 16px;background:{{field}};box-shadow:{{fieldRing}};color:{{muted}};transition:box-shadow .2s">
+                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+                <input aria-label="Search or type a command" placeholder="Click here to see the focus ring" onFocus="{{focusOn}}" onBlur="{{focusOff}}" style="all:unset;flex:1;min-width:0;font:inherit;font-size:15px;color:{{fg}}">
+                <span style="font-family:'Martian Mono',monospace;font-size:11px;padding:3px 7px;border-radius:6px;box-shadow:inset 0 0 0 1px {{edge2}}">⌘T</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px">
+                <button class="sw hv" onClick="{{openReading}}" style="height:40px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:600;background:{{core}};color:{{onCore}}">Open reading list</button>
+                <button class="sw hv" role="switch" aria-checked="{{shields}}" onClick="{{toggleShields}}" style="display:flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 6px;border-radius:999px;font-size:13px;font-weight:500;background:{{field}}">
+                  <span aria-hidden="true" style="width:32px;height:20px;border-radius:999px;background:{{shieldTrack}};position:relative;display:block;transition:background .2s"><span class="knob" style="position:absolute;left:{{knob}};top:2px;width:16px;height:16px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.25)"></span></span>{{shieldLabel}}
+                </button>
+              </div>
+              <div style="width:100%;display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:10px;margin-top:6px">
+                <sc-for list="{{tiles}}" as="t" hint-placeholder-count="3">
+                  <button class="sw hv" onClick="{{t.open}}" style="height:76px;border-radius:14px;box-sizing:border-box;padding:12px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;background:{{field}}">
+                    <span aria-hidden="true" style="width:18px;height:18px;border-radius:5px;background:{{dot}}"></span>
+                    <span style="font-size:12px;font-weight:500">{{t.name}}</span>
+                  </button>
+                </sc-for>
+              </div>
+            </sc-if>
+            <sc-if value="{{isPage}}" hint-placeholder-val="{{false}}">
+              <div style="width:100%;display:flex;flex-direction:column;gap:18px">
+                <span style="font-family:'Martian Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:{{muted}}">Open tab</span>
+                <p style="margin:0;font-size:34px;font-weight:600;letter-spacing:-0.03em;line-height:1.1;font-family:{{display}};font-stretch:{{stretch}}">{{activeName}}</p>
+                <p style="margin:0;font-size:14px;line-height:1.55;color:{{muted}}">A stand-in for the page. The window around it is the part Haze styles: the glass, the tab list and the type.</p>
+                <div aria-hidden="true" style="display:flex;flex-direction:column;gap:10px">
+                  <span style="height:10px;border-radius:5px;width:100%;background:{{dot}}"></span>
+                  <span style="height:10px;border-radius:5px;width:86%;background:{{dot}}"></span>
+                  <span style="height:10px;border-radius:5px;width:64%;background:{{dot}}"></span>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap">
+                  <button class="sw hv" onClick="{{goNew}}" style="height:40px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:600;background:{{core}};color:{{onCore}}">New tab</button>
+                  <button class="sw hv" onClick="{{closeTab}}" style="height:40px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:500;box-shadow:inset 0 0 0 1px {{edge2}}">Close tab</button>
+                </div>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px;font-size:14px;line-height:1.5;color:#45454B">
+        <span><strong style="color:#0A0A0B;font-weight:600">{{coreName}}</strong> <span style="font-family:'Martian Mono',monospace;font-size:12px">{{core}}</span> · {{fontName}} · {{glassName}} glass · text on the colour is {{onName}} ({{onRatio}}:1)</span>
+        <span>{{textNote}}</span>
+      </div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+const FAMILIES = [
+  { name: 'Electric', note: 'Loud, saturated haze', colors: [
+    { name: 'Klein', hex: '#1A2BFF' }, { name: 'Ultraviolet', hex: '#6B2BFF' }, { name: 'Hyper Pink', hex: '#FF2E93' },
+    { name: 'Vermilion', hex: '#FF3D1F' }, { name: 'Acid', hex: '#C6FF1A' }, { name: 'Aqua', hex: '#00D9F5' } ] },
+  { name: 'Soft', note: 'Pastels that glow on white', colors: [
+    { name: 'Periwinkle', hex: '#8E9BFF' }, { name: 'Lilac', hex: '#C3A6FF' }, { name: 'Blush', hex: '#FFAFC5' },
+    { name: 'Peach', hex: '#FFB990' }, { name: 'Butter', hex: '#FFE27A' }, { name: 'Spearmint', hex: '#8FF0C9' } ] },
+  { name: 'Earthy', note: 'Warm and grown-up', colors: [
+    { name: 'Terracotta', hex: '#C65A3A' }, { name: 'Ochre', hex: '#C9922E' }, { name: 'Olive', hex: '#7D8A2E' },
+    { name: 'Sage', hex: '#8FA58A' }, { name: 'Dusty Rose', hex: '#B5767A' }, { name: 'Champagne', hex: '#DCC6A0' } ] },
+  { name: 'Deep', note: 'Rich, best on black', colors: [
+    { name: 'Oxblood', hex: '#7A1E2C' }, { name: 'Plum', hex: '#5A2A82' }, { name: 'Petrol', hex: '#135D66' },
+    { name: 'Forest', hex: '#1F5C3F' }, { name: 'Lapis', hex: '#22357A' }, { name: 'Aubergine', hex: '#3E1F47' } ] }
+];
+const CORES = FAMILIES.reduce((all, f) => all.concat(f.colors), []);
+const FONTS = [
+  { name: 'Mona Sans', display: "'Mona Sans', sans-serif", text: "'Mona Sans', sans-serif", stretch: '115%' },
+  { name: 'Instrument Sans', display: "'Instrument Sans', sans-serif", text: "'Instrument Sans', sans-serif", stretch: '100%' },
+  { name: 'Funnel', display: "'Funnel Display', sans-serif", text: "'Funnel Sans', sans-serif", stretch: '100%' },
+  { name: 'Onest', display: "'Onest', sans-serif", text: "'Onest', sans-serif", stretch: '100%' },
+  { name: 'Host Grotesk', display: "'Host Grotesk', sans-serif", text: "'Host Grotesk', sans-serif", stretch: '100%' },
+  { name: 'Schibsted Grotesk', display: "'Schibsted Grotesk', sans-serif", text: "'Schibsted Grotesk', sans-serif", stretch: '100%' },
+  { name: 'Sora', display: "'Sora', sans-serif", text: "'Sora', sans-serif", stretch: '100%' },
+  { name: 'Geist', display: "'Geist', sans-serif", text: "'Geist', sans-serif", stretch: '100%' }
+];
+const GLASSES = [
+  { name: 'Veil', blur: 12, light: 0.78, dark: 0.7, note: 'Light blur, most solid. Menus and the command bar.' },
+  { name: 'Frost', blur: 30, light: 0.55, dark: 0.5, note: 'The default. The haze tints the sidebar.' },
+  { name: 'Mist', blur: 48, light: 0.3, dark: 0.3, note: 'Most see-through. The haze is the picture.' }
+];
+const ADDRESSES = { 'New tab': 'wisp.app/new', 'Inbox': 'mail.example.com', 'Design review': 'figma.example.com/review', 'WebKit docs': 'webkit.org/docs', 'Spotify': 'open.spotify.com', 'Calendar': 'calendar.example.com', 'Notes': 'notes.example.com', 'Reading list': 'wisp.app/reading-list' };
+const BLACKS = [
+  { name: 'Ink', hex: '#0A0A0B' }, { name: 'Carbon', hex: '#141518' },
+  { name: 'Midnight', hex: '#0A0D18' }, { name: 'Umber', hex: '#14110E' }
+];
+const WHITES = [
+  { name: 'Paper', hex: '#FFFFFF' }, { name: 'Mist', hex: '#F5F6F8' },
+  { name: 'Bone', hex: '#F7F5F0' }, { name: 'Frost', hex: '#F2F5FF' }
+];
+function rgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function lum(h) { const w = [0.2126, 0.7152, 0.0722]; return rgb(h).reduce((a, v, i) => { v /= 255; return a + w[i] * (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)); }, 0); }
+function ratio(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+function rgba(h, a) { const c = rgb(h); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+const ON = 'inset 0 0 0 2px #0A0A0B';
+const OFF = 'inset 0 0 0 1px #E3E3E6';
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const core = CORES.find((c) => c.name === (s.core || 'Klein'));
+    const black = BLACKS.find((c) => c.name === (s.black || 'Ink'));
+    const white = WHITES.find((c) => c.name === (s.white || 'Paper'));
+    const dark = !!s.dark;
+    const bg = dark ? black.hex : white.hex;
+    const fg = dark ? white.hex : black.hex;
+    const rw = ratio(core.hex, white.hex), rb = ratio(core.hex, black.hex);
+    const onWhite = rw >= rb;
+    const textOn = dark ? rb : rw;
+    const font = FONTS.find((f) => f.name === (s.font || 'Mona Sans'));
+    const glassL = GLASSES.find((g) => g.name === (s.glass || 'Frost'));
+    const open = s.open || ['New tab', 'Inbox', 'Design review', 'WebKit docs', 'Spotify'];
+    const active = open.indexOf(s.active) >= 0 ? s.active : 'New tab';
+    const shields = s.shields !== false;
+    const openTab = (name) => this.setState({ active: name, open: open.indexOf(name) >= 0 ? open : open.concat([name]) });
+    return {
+      fonts: FONTS.map((f) => ({ ...f, selected: f.name === font.name, bg: f.name === font.name ? '#0A0A0B' : '#F0F0F2', fg: f.name === font.name ? '#FFFFFF' : '#0A0A0B', pick: () => this.setState({ font: f.name }) })),
+      glasses: GLASSES.map((g) => ({ name: g.name, selected: g.name === glassL.name, bg: g.name === glassL.name ? '#FFFFFF' : 'transparent', shadow: g.name === glassL.name ? '0 1px 3px rgba(0,0,0,.12)' : 'none', pick: () => this.setState({ glass: g.name }) })),
+      glassNote: glassL.note, glassName: glassL.name, fontName: font.name,
+      font: font.text, display: font.display, stretch: font.stretch,
+      blur: 'blur(' + glassL.blur + 'px) saturate(1.5)',
+      tabs: open.map((name) => {
+        const on = name === active;
+        const isNewTab = name === 'New tab';
+        return { name, selected: on, pick: () => this.setState({ active: name }),
+          bg: on ? (dark ? rgba(white.hex, 0.12) : white.hex) : 'transparent',
+          shadow: on ? '0 1px 2px rgba(0,0,0,.08)' : 'none',
+          weight: on ? 600 : 500,
+          color: on ? fg : rgba(fg, 0.66),
+          mark: isNewTab ? '6px' : '14px', markRadius: isNewTab ? '999px' : '4px',
+          markBg: isNewTab ? core.hex : (on ? core.hex : rgba(fg, 0.16)) };
+      }),
+      isNew: active === 'New tab', isPage: active !== 'New tab', activeName: active,
+      address: ADDRESSES[active] || 'wisp.app',
+      goNew: () => this.setState({ active: 'New tab' }),
+      closeTab: () => this.setState({ open: open.filter((n) => n !== active), active: 'New tab' }),
+      openReading: () => openTab('Reading list'),
+      shields, toggleShields: () => this.setState({ shields: !shields }),
+      shieldTrack: shields ? core.hex : rgba(fg, 0.25), knob: shields ? '14px' : '2px',
+      shieldLabel: shields ? 'Shields on' : 'Shields off',
+      focusOn: () => this.setState({ focus: true }), focusOff: () => this.setState({ focus: false }),
+      fieldRing: s.focus ? '0 0 0 1.5px ' + core.hex + ',0 0 0 6px ' + rgba(core.hex, 0.25) : 'inset 0 0 0 1px ' + rgba(fg, 0.1),
+      families: FAMILIES.map((f) => ({ name: f.name, note: f.note, colors: f.colors.map((c) => ({ ...c, selected: c.name === core.name, ring: c.name === core.name ? ON : OFF, pick: () => this.setState({ core: c.name }) })) })),
+      blacks: BLACKS.map((c) => ({ ...c, selected: c.name === black.name, ring: c.name === black.name ? ON : OFF, pick: () => this.setState({ black: c.name, dark: true }) })),
+      whites: WHITES.map((c) => ({ ...c, selected: c.name === white.name, ring: c.name === white.name ? ON : OFF, pick: () => this.setState({ white: c.name, dark: false }) })),
+      dark, isLight: !dark,
+      setLight: () => this.setState({ dark: false }),
+      setDark: () => this.setState({ dark: true }),
+      lightBg: dark ? 'transparent' : '#FFFFFF', lightShadow: dark ? 'none' : '0 1px 3px rgba(0,0,0,.12)',
+      darkBg: dark ? '#FFFFFF' : 'transparent', darkShadow: dark ? '0 1px 3px rgba(0,0,0,.12)' : 'none',
+      core: core.hex, coreName: core.name, bg, fg,
+      onCore: onWhite ? white.hex : black.hex,
+      onName: onWhite ? 'white' : 'black',
+      onRatio: Math.max(rw, rb).toFixed(1),
+      textNote: textOn >= 4.5 ? 'Readable as link text on ' + (dark ? 'black' : 'white') + ' (' + textOn.toFixed(1) + ':1)' : 'Haze and fills only: links stay ink here (' + textOn.toFixed(1) + ':1)',
+      hazeA: dark ? 0.55 : 0.6, hazeB: dark ? 0.4 : 0.45,
+      glass: dark ? rgba(black.hex, glassL.dark) : rgba(white.hex, glassL.light),
+      side: dark ? rgba(white.hex, 0.04) : rgba(white.hex, 0.35),
+      edge: dark ? 'rgba(255,255,255,.1)' : 'rgba(255,255,255,.7)',
+      edge2: rgba(fg, 0.18),
+      field: dark ? rgba(white.hex, 0.07) : rgba(white.hex, 0.7),
+      activeTab: dark ? rgba(white.hex, 0.12) : white.hex,
+      dot: rgba(fg, 0.16), muted: rgba(fg, 0.66),
+      tiles: ['Calendar', 'Notes', 'Reading list'].map((name) => ({ name, open: () => openTab(name) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Champagne: black</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t{--page:#0A0C0A;--card:#121311;--ink:#F5F1E8;--muted:#A39C8E;--line:rgba(255,255,255,.06);--nav:#121311;--act-bg:#CFDBBF;--act-fg:#14110C;--focus:#CFDBBF;--avatar:linear-gradient(180deg,#CFDBBF,#5A6B4E);--panel:linear-gradient(180deg,#0A0D09 0%,#1E251A 30%,#36412F 55%,#48563F 72%,#5A6B4E 100%);--panel-edge:rgba(207,219,191,0.12);--p-text:#FFFFFF;--p-soft:rgba(255,255,255,.12);--p-dec:#CFDBBF;--p-axis:rgba(255,255,255,.8);--bar:#E0E8D5;--dash:rgba(255,255,255,.7);--tip-bg:#F4F6EF;--tip-fg:#14110C;--tip-muted:#6E685E;--badge-bg:#14110C;--badge-fg:#F4F6EF;--pbtn-bg:#F4F6EF;--pbtn-fg:#14110C;--pbtn-edge:transparent;--stack1:#5A6B4E;--stack2:#8F9D81;--mini-bg:#F4F6EF;--mini-fg:#14110C;--brand:#5A6B4E;--row-hover:rgba(255,255,255,.03);--icon-chip:rgba(255,255,255,.06);--tile-dec:#6F685B;--red:#FF8F8F}
+a{color:inherit}a:hover{opacity:.75}
+.u{all:unset;box-sizing:border-box;cursor:pointer}
+.u:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.p{transition:transform .15s,filter .15s}.p:hover{filter:brightness(1.06)}.p:active{transform:scale(.97)}
+.bar:hover{opacity:1 !important}
+.row:hover{background:var(--row-hover)}
+@media (prefers-reduced-motion: reduce){.p{transition:none}}
+</style>
+</helmet>
+<div class="t" style="min-height:960px;box-sizing:border-box;padding:24px;background:var(--page);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:13px;{{vars}}">
+<div style="max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:8px">
+
+  <div role="group" aria-label="Colour" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 14px;margin-bottom:12px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)">
+    <span style="font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)">Colour</span>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">
+      <sc-for list="{{pals}}" as="c" hint-placeholder-count="12">
+        <button class="u p" onClick="{{c.pick}}" aria-pressed="{{c.selected}}" aria-label="{{c.name}}" title="{{c.name}}" style="width:26px;height:26px;border-radius:999px;background:{{c.swatch}};box-shadow:{{c.ring}}"></button>
+      </sc-for>
+    </div>
+    <span style="font-size:13px;font-weight:500">{{palName}}</span>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-bottom:16px">
+    <div style="flex:1 1 120px">
+      <svg role="img" aria-label="Wisp" width="30" height="30" viewBox="0 0 28 28"><rect width="28" height="28" rx="8" style="fill:var(--act-bg)"></rect><path d="M7 11c4-3 8 3 14 0M7 17c4-3 8 3 14 0" fill="none" style="stroke:var(--act-fg)" stroke-width="2.2" stroke-linecap="round"></path></svg>
+    </div>
+    <nav aria-label="Spaces" style="display:flex;gap:2px;padding:3px;border-radius:999px;background:var(--nav);box-shadow:inset 0 0 0 1px var(--line)">
+      <sc-for list="{{spaces}}" as="s" hint-placeholder-count="5">
+        <button class="u p" onClick="{{s.pick}}" aria-pressed="{{s.selected}}" style="height:30px;padding:0 18px;border-radius:999px;font-size:12px;font-weight:500;background:{{s.bg}};color:{{s.fg}}">{{s.name}}</button>
+      </sc-for>
+    </nav>
+    <div style="flex:1 1 120px;display:flex;justify-content:flex-end;align-items:center;gap:8px">
+      <button class="u p" aria-label="Shields report" style="width:34px;height:34px;border-radius:999px;background:var(--nav);box-shadow:inset 0 0 0 1px var(--line);display:flex;align-items:center;justify-content:center;position:relative">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg>
+        <span aria-hidden="true" style="position:absolute;top:7px;right:8px;width:6px;height:6px;border-radius:999px;background:var(--red)"></span>
+      </button>
+      <span aria-hidden="true" style="width:34px;height:34px;border-radius:999px;background:var(--avatar)"></span>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:12px">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span style="font-size:11px;color:var(--muted)">{{subline}}</span>
+      <h1 style="margin:0;font-size:40px;font-weight:400;letter-spacing:-0.05em;line-height:1">{{greeting}}</h1>
+    </div>
+    <button class="u p" style="display:flex;align-items:center;gap:8px;height:34px;padding:0 18px;border-radius:999px;background:var(--act-bg);color:var(--act-fg);font-size:12px;font-weight:500">
+      <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>New tab
+    </button>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:8px">
+    <section style="flex:1 1 520px;min-width:0;box-sizing:border-box;padding:20px;border-radius:12px;color:var(--p-text);background:var(--panel);box-shadow:inset 0 0 0 1px var(--panel-edge);display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h2 style="margin:0;font-size:13px;font-weight:500">Trackers blocked</h2>
+          <p style="margin:0;font-size:34px;font-weight:400;letter-spacing:-0.04em;line-height:1">{{blocked}}<span style="color:var(--p-dec)">{{blockedTail}}</span></p>
+          <span style="align-self:flex-start;font-size:10px;padding:3px 8px;border-radius:999px;background:var(--p-soft)">↗ {{delta}} this month</span>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="u p" onClick="{{cycleRange}}" style="height:28px;padding:0 12px;border-radius:999px;background:var(--p-soft);font-size:11px;display:flex;align-items:center;gap:6px">{{range}} <span aria-hidden="true">⌄</span></button>
+          <button class="u p" aria-label="Export" style="width:28px;height:28px;border-radius:999px;background:var(--p-soft);display:flex;align-items:center;justify-content:center">
+            <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"></path></svg>
+          </button>
+        </div>
+      </div>
+      <div style="position:relative;display:flex;gap:10px">
+        <div aria-hidden="true" style="width:28px;display:flex;flex-direction:column;justify-content:space-between;height:130px;font-size:9px;color:var(--p-axis)"><span>{{yA}}</span><span>{{yB}}</span><span>{{yC}}</span><span>{{yD}}</span></div>
+        <div style="position:relative;flex:1;height:130px;display:flex;align-items:flex-end;gap:2px">
+          <sc-for list="{{bars}}" as="b" hint-placeholder-count="52">
+            <button class="u bar" onClick="{{b.pick}}" aria-label="{{b.label}}" aria-pressed="{{b.selected}}" style="flex:1;height:{{b.h}};border-radius:2px 2px 0 0;background:var(--bar);opacity:{{b.o}}"></button>
+          </sc-for>
+          <div aria-hidden="true" style="position:absolute;bottom:0;left:{{tipLeft}};height:100%;border-left:1px dashed var(--dash)"></div>
+          <div style="position:absolute;top:-6px;left:{{tipBox}};transform:translateX(-50%);padding:8px 10px;border-radius:8px;background:var(--tip-bg);color:var(--tip-fg);box-shadow:0 6px 16px rgba(0,0,0,.25);display:flex;flex-direction:column;gap:2px;white-space:nowrap">
+            <span style="display:flex;align-items:center;gap:6px;font-size:15px;letter-spacing:-0.02em">{{tipValue}} <span style="font-size:9px;font-weight:600;padding:2px 6px;border-radius:999px;background:var(--badge-bg);color:var(--badge-fg)">↗ {{tipDelta}}</span></span>
+            <span style="font-size:10px;color:var(--tip-muted)">{{tipDay}}</span>
+          </div>
+        </div>
+      </div>
+      <div aria-hidden="true" style="display:flex;justify-content:space-between;padding-left:38px;font-size:9px;color:var(--p-axis)"><span>{{axis0}}</span><span>{{axis1}}</span><span>{{axis2}}</span><span>Today</span></div>
+    </section>
+
+    <section style="flex:0.75 1 340px;min-width:0;box-sizing:border-box;padding:20px 20px 0;border-radius:12px;color:var(--p-text);background:var(--panel);box-shadow:inset 0 0 0 1px var(--panel-edge);display:flex;flex-direction:column;gap:12px;overflow:hidden">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h2 style="margin:0;font-size:13px;font-weight:500">Memory in use</h2>
+          <p style="margin:0;font-size:34px;font-weight:400;letter-spacing:-0.04em;line-height:1">{{memMain}}<span style="color:var(--p-dec)">{{memTail}} GB</span></p>
+        </div>
+        <div style="display:flex;gap:6px">
+          <span style="height:28px;padding:0 12px;border-radius:999px;background:var(--p-soft);font-size:11px;display:flex;align-items:center">All tabs</span>
+          <button class="u p" aria-label="Add a tab" style="width:28px;height:28px;border-radius:999px;background:var(--p-soft);display:flex;align-items:center;justify-content:center;font-size:15px">+</button>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px">
+        <span style="padding:3px 8px;border-radius:999px;background:var(--p-soft)">{{memDelta}}</span>
+        <span>Limit: 4.00 GB</span>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button class="u p" onClick="{{sleepAll}}" style="flex:1;height:34px;border-radius:999px;background:var(--pbtn-bg);color:var(--pbtn-fg);box-shadow:inset 0 0 0 1px var(--pbtn-edge);font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px"><span aria-hidden="true">↗</span>{{sleepLabel}}</button>
+        <button class="u p" onClick="{{toggleLight}}" aria-label="Swap modes" style="width:34px;height:34px;border-radius:999px;background:var(--pbtn-bg);color:var(--pbtn-fg);box-shadow:inset 0 0 0 1px var(--pbtn-edge);display:flex;align-items:center;justify-content:center;font-size:13px">⇅</button>
+        <button class="u p" onClick="{{toggleLight}}" aria-pressed="{{light}}" style="flex:1;height:34px;border-radius:999px;background:var(--pbtn-bg);color:var(--pbtn-fg);box-shadow:inset 0 0 0 1px var(--pbtn-edge);font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px"><span aria-hidden="true">↘</span>{{lightLabel}}</button>
+      </div>
+      <div style="position:relative;margin-top:auto;height:96px">
+        <div aria-hidden="true" style="position:absolute;left:44px;right:44px;top:0;height:40px;border-radius:12px 12px 0 0;background:var(--stack1)"></div>
+        <div aria-hidden="true" style="position:absolute;left:22px;right:22px;top:12px;height:40px;border-radius:12px 12px 0 0;background:var(--stack2)"></div>
+        <div style="position:absolute;left:0;right:0;top:26px;bottom:0;border-radius:12px 12px 0 0;background:var(--mini-bg);color:var(--mini-fg);box-shadow:0 -6px 18px rgba(0,0,0,.12);padding:0 16px;display:flex;align-items:center;justify-content:space-between">
+          <span style="font-size:12px;letter-spacing:.04em"><span style="letter-spacing:.2em">••••</span> {{asleep}} asleep · {{saved}} GB saved</span>
+          <span style="font-weight:800;font-style:italic;font-size:17px;letter-spacing:-0.02em;color:var(--brand)">WISP</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:8px">
+    <section style="flex:1 1 520px;min-width:0;box-sizing:border-box;padding:20px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:6px">
+        <h2 style="margin:0;font-size:13px;font-weight:500">Recent tabs</h2>
+        <a href="#" style="font-size:11px;font-weight:500;text-decoration:none">View all</a>
+      </div>
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+        <div class="row" style="display:grid;grid-template-columns:34px minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) 72px;align-items:center;gap:14px;padding:10px 6px;margin:0 -6px;border-radius:10px">
+          <span aria-hidden="true" style="width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;background:var(--icon-chip);color:{{t.ink}}">{{t.initial}}</span>
+          <div style="min-width:0;display:flex;flex-direction:column;gap:3px">
+            <span style="font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{t.title}}</span>
+            <span style="font-size:10px;color:var(--muted)">{{t.when}}</span>
+          </div>
+          <span style="justify-self:start;font-size:10px;font-weight:500;padding:3px 9px;border-radius:999px;background:{{t.chipBg}};color:{{t.chipFg}}">{{t.status}}</span>
+          <span style="font-size:10px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span style="letter-spacing:.15em">••••</span> {{t.site}}</span>
+          <span style="text-align:right;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;color:{{t.memColor}}">{{t.mem}}</span>
+        </div>
+      </sc-for>
+    </section>
+
+    <div style="flex:0.75 1 340px;min-width:0;display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px">
+      <sc-for list="{{tiles}}" as="k" hint-placeholder-count="4">
+        <section style="box-sizing:border-box;padding:16px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h2 style="margin:0;font-size:12px;font-weight:500">{{k.name}}</h2>
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{k.icon}}"></path></svg>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <p style="margin:0;font-size:26px;font-weight:400;letter-spacing:-0.04em;line-height:1.1">{{k.main}}<span style="color:var(--tile-dec)">{{k.tail}}</span></p>
+            <span style="font-size:9px;color:var(--muted)"><span style="color:{{k.color}}">{{k.arrow}} {{k.delta}}</span> {{k.note}}</span>
+          </div>
+        </section>
+      </sc-for>
+    </div>
+  </div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+const MODE = 'dark';
+const PALETTES = [
+  { name: 'Champagne', pale: '#FBF6EC', mid: '#CFAE76', deep: '#7A5C2A', darkest: '#0E0B07', darkMid: '#8A6F46', glow: '#E6CE9E' },
+  { name: 'Pearl', pale: '#F7F7F5', mid: '#BFC3C8', deep: '#5D636B', darkest: '#0B0C0E', darkMid: '#646B75', glow: '#DADDE2' },
+  { name: 'Sage', pale: '#F4F6EF', mid: '#B9C6A8', deep: '#556348', darkest: '#0A0D09', darkMid: '#5A6B4E', glow: '#CFDBBF' },
+  { name: 'Rose', pale: '#FBF2F0', mid: '#D8AAA1', deep: '#8E4F45', darkest: '#110A09', darkMid: '#85524A', glow: '#EBC4BC' },
+  { name: 'Bordeaux', pale: '#F9F0F1', mid: '#CC9AA2', deep: '#7A2637', darkest: '#0E0607', darkMid: '#6E2636', glow: '#E2AFB8' },
+  { name: 'Emerald', pale: '#EFF6F2', mid: '#9FC9B4', deep: '#1E5A43', darkest: '#040C08', darkMid: '#22604A', glow: '#B5DCC8' },
+  { name: 'Midnight', pale: '#F2F4F9', mid: '#A8B6D3', deep: '#2B3A63', darkest: '#05070F', darkMid: '#34467A', glow: '#C3CFEA' },
+  { name: 'Mauve', pale: '#F6F2F8', mid: '#C1AFD0', deep: '#5E4C70', darkest: '#0C0A0F', darkMid: '#5F4D74', glow: '#D8CBE4' },
+  { name: 'Terracotta', pale: '#FAF2ED', mid: '#D6A68C', deep: '#8A4B31', darkest: '#100907', darkMid: '#80472F', glow: '#EBC2AC' },
+  { name: 'Mocha', pale: '#F6F2ED', mid: '#BEA892', deep: '#5E4B3B', darkest: '#0D0A08', darkMid: '#6A5542', glow: '#D9C8B5' },
+  { name: 'Slate', pale: '#F2F4F5', mid: '#AAB6BE', deep: '#3F505B', darkest: '#090B0C', darkMid: '#4A5B66', glow: '#C9D3D9' },
+  { name: 'Plum', pale: '#F7F0F5', mid: '#C79CB8', deep: '#5A2A4C', darkest: '#0D070B', darkMid: '#64305A', glow: '#E0BCD2' }
+];
+function rgbOf(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function hexOf(c) { return '#' + c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('').toUpperCase(); }
+function mix(a, b, t) { const x = rgbOf(a), y = rgbOf(b); return hexOf(x.map((v, i) => v + (y[i] - v) * t)); }
+function alpha(h, a) { const c = rgbOf(h); return 'rgba(' + c.join(',') + ',' + a + ')'; }
+function grad(a, b) { return 'linear-gradient(180deg,' + a + ' 0%,' + mix(a, b, 0.25) + ' 30%,' + mix(a, b, 0.55) + ' 55%,' + mix(a, b, 0.78) + ' 72%,' + b + ' 100%)'; }
+function themeFor(p) {
+  if (MODE === 'dark') {
+    const ink = '#F5F1E8';
+    return {
+      vars: { page: mix('#0A0A0A', p.darkest, 0.5), card: mix('#161616', p.darkest, 0.35), ink, muted: '#A39C8E', line: 'rgba(255,255,255,.06)', nav: mix('#161616', p.darkest, 0.35), 'act-bg': p.glow, 'act-fg': '#14110C', focus: p.glow, avatar: 'linear-gradient(180deg,' + p.glow + ',' + p.darkMid + ')',
+        panel: grad(p.darkest, p.darkMid), 'panel-edge': alpha(p.glow, 0.12), 'p-text': '#FFFFFF', 'p-soft': 'rgba(255,255,255,.12)', 'p-dec': p.glow, 'p-axis': 'rgba(255,255,255,.8)', bar: mix(p.glow, '#FFFFFF', 0.35), dash: 'rgba(255,255,255,.7)',
+        'tip-bg': p.pale, 'tip-fg': '#14110C', 'tip-muted': '#6E685E', 'badge-bg': '#14110C', 'badge-fg': p.pale, 'pbtn-bg': p.pale, 'pbtn-fg': '#14110C', 'pbtn-edge': 'transparent',
+        stack1: p.darkMid, stack2: mix(p.darkMid, p.glow, 0.45), 'mini-bg': p.pale, 'mini-fg': '#14110C', brand: p.darkMid, 'row-hover': 'rgba(255,255,255,.03)', 'icon-chip': 'rgba(255,255,255,.06)', 'tile-dec': '#6F685B', red: '#FF8F8F' },
+      js: { ink, muted: '#A39C8E', green: '#7FD3A6', red: '#FF8F8F', orange: '#F0B37A', accentText: p.glow, actBg: p.glow, actFg: '#14110C', barOpacity: 0.8,
+        chips: { Playing: ['rgba(127,211,166,.14)', '#7FD3A6'], Active: [alpha(p.glow, 0.14), p.glow], Asleep: ['rgba(240,179,122,.14)', '#F0B37A'] } }
+    };
+  }
+  const ink = '#14110C';
+  return {
+    vars: { page: mix('#F4F4F2', p.pale, 0.55), card: '#FFFFFF', ink, muted: '#6E685E', line: mix('#ECECEA', p.mid, 0.12), nav: '#FFFFFF', 'act-bg': ink, 'act-fg': '#FFFFFF', focus: p.deep, avatar: 'linear-gradient(180deg,' + p.pale + ',' + p.mid + ')',
+      panel: grad(p.pale, p.mid), 'panel-edge': 'rgba(20,17,12,.06)', 'p-text': ink, 'p-soft': 'rgba(20,17,12,.07)', 'p-dec': p.deep, 'p-axis': 'rgba(20,17,12,.66)', bar: ink, dash: 'rgba(20,17,12,.55)',
+      'tip-bg': ink, 'tip-fg': '#FFFFFF', 'tip-muted': '#C9C1B2', 'badge-bg': p.glow, 'badge-fg': ink, 'pbtn-bg': '#FFFFFF', 'pbtn-fg': ink, 'pbtn-edge': 'rgba(20,17,12,.08)',
+      stack1: mix(p.mid, p.deep, 0.4), stack2: mix(p.pale, p.mid, 0.6), 'mini-bg': '#FFFFFF', 'mini-fg': ink, brand: p.deep, 'row-hover': mix('#FFFFFF', p.pale, 0.6), 'icon-chip': mix('#F4F4F2', p.pale, 0.6), 'tile-dec': '#B3AA9A', red: '#B4233A' },
+    js: { ink, muted: '#6E685E', green: '#1F7A4D', red: '#B4233A', orange: '#9A5B12', accentText: p.deep, actBg: ink, actFg: '#FFFFFF', barOpacity: 0.78,
+      chips: { Playing: ['#E7F5EE', '#1F7A4D'], Active: [mix('#FFFFFF', p.mid, 0.25), p.deep], Asleep: ['#FDF1E3', '#9A5B12'] } }
+  };
+}
+const SPACES = {
+  Personal: { greeting: 'Good evening.', base: 120, seed: 3 },
+  Work: { greeting: 'Back to work.', base: 210, seed: 7 },
+  Study: { greeting: 'Ready to focus?', base: 60, seed: 11 },
+  Shopping: { greeting: 'Just browsing.', base: 260, seed: 5 },
+  Travel: { greeting: 'Where to next?', base: 150, seed: 13 }
+};
+const RANGES = [['Year', 52, 'week', 7], ['Month', 30, 'day', 1], ['Week', 7, 'day', 1]];
+const TABS = [
+  { title: 'Spotify', when: 'Today, 09:42', site: 'open.spotify.com', initial: 'S', ink: 'green', mem: 0.31, status: 'Playing' },
+  { title: 'Design review', when: 'Today, 08:15', site: 'figma.example.com', initial: 'D', ink: 'accentText', mem: 0.62, status: 'Active' },
+  { title: 'WebKit docs', when: 'Yesterday, 18:25', site: 'webkit.org', initial: 'W', ink: 'muted', mem: 0.18, status: 'Asleep' },
+  { title: 'Inbox', when: 'Yesterday, 16:02', site: 'mail.example.com', initial: 'I', ink: 'orange', mem: 0.41, status: 'Active' }
+];
+function fmt(v) { return v >= 1000 ? (v / 1000).toFixed(1) + 'k' : String(Math.round(v)); }
+function split(n, d) { const s = n.toFixed(d); const i = s.indexOf('.'); return i < 0 ? [s, ''] : [s.slice(0, i), s.slice(i)]; }
+function series(base, seed, n) { const out = []; for (let i = 0; i < n; i++) { const w = Math.sin((i + seed) * 1.7) * 0.35 + Math.sin((i + seed) * 0.31) * 0.25; out.push(Math.round(base * (1 + w) + i * base * 0.012)); } return out; }
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const pal = PALETTES.find((x) => x.name === (st.pal || 'Sage'));
+    const th = themeFor(pal);
+    const T = th.js;
+    const spaceName = st.space || 'Personal';
+    const sp = SPACES[spaceName];
+    const r = RANGES[st.range || 0];
+    const data = series(sp.base, sp.seed, r[1]).map((v) => v * r[3]);
+    const day = st.day == null || st.day >= data.length ? Math.round(data.length * 0.55) : st.day;
+    const max = Math.max.apply(null, data);
+    const total = data.reduce((a, v) => a + v, 0);
+    const asleepAll = !!st.sleep;
+    const light = !!st.light;
+    const tabs = TABS.map((t) => {
+      const status = asleepAll && t.status !== 'Playing' ? 'Asleep' : t.status;
+      const mem = status === 'Asleep' ? 0.02 : t.mem;
+      return { ...t, ink: T[t.ink], status, raw: mem, mem: mem.toFixed(2) + ' GB', memColor: mem >= 0.5 ? T.red : T.ink, chipBg: T.chips[status][0], chipFg: T.chips[status][1] };
+    });
+    let mem = tabs.reduce((a, t) => a + t.raw, 0.32);
+    if (light) mem *= 0.7;
+    const m = split(mem, 2);
+    const asleep = tabs.filter((t) => t.status === 'Asleep').length + 4;
+    const unit = r[2];
+    const ago = (i) => (data.length - 1 - i);
+    const label = (i) => ago(i) === 0 ? 'Today' : ago(i) + ' ' + unit + (ago(i) === 1 ? '' : 's') + ' ago';
+    const prev = data[Math.max(0, day - 1)];
+    return {
+      vars: Object.keys(th.vars).map((k) => '--' + k + ':' + th.vars[k]).join(';'),
+      palName: pal.name,
+      pals: PALETTES.map((x) => ({ name: x.name, swatch: 'linear-gradient(135deg,' + x.mid + ' 50%,' + x.darkMid + ' 50%)', selected: x.name === pal.name, ring: x.name === pal.name ? '0 0 0 2px var(--page),0 0 0 4px var(--ink)' : 'inset 0 0 0 1px rgba(128,128,128,.25)', pick: () => this.setState({ pal: x.name }) })),
+      spaces: Object.keys(SPACES).map((name) => ({ name, selected: name === spaceName, bg: name === spaceName ? T.actBg : 'transparent', fg: name === spaceName ? T.actFg : T.ink, pick: () => this.setState({ space: name, day: null }) })),
+      yA: fmt(max), yB: fmt(max * 0.75), yC: fmt(max * 0.5), yD: fmt(max * 0.25),
+      greeting: sp.greeting,
+      subline: 'Take control of your tabs with real-time insights',
+      blocked: total.toLocaleString('en-US'), blockedTail: ' total',
+      delta: '2.46%',
+      range: r[0], cycleRange: () => this.setState({ range: ((st.range || 0) + 1) % RANGES.length, day: null }),
+      bars: data.map((v, i) => ({ h: Math.round(18 + (v / max) * 72) + '%', o: i === day ? 1 : T.barOpacity, label: label(i) + ': ' + v + ' blocked', selected: i === day, pick: () => this.setState({ day: i }) })),
+      tipLeft: (((day + 0.5) / data.length) * 100).toFixed(2) + '%',
+      tipBox: Math.min(84, Math.max(14, ((day + 0.5) / data.length) * 100)).toFixed(2) + '%',
+      tipValue: data[day].toLocaleString('en-US'), tipDelta: Math.abs(((data[day] - prev) / prev) * 100).toFixed(2) + '%',
+      tipDay: 'for ' + label(day).toLowerCase(),
+      axis0: label(0), axis1: label(Math.round(data.length / 3)), axis2: label(Math.round((data.length * 2) / 3)),
+      memMain: m[0], memTail: m[1],
+      memDelta: light ? '↘ Lightweight Mode on' : '↗ 2.46% this week',
+      sleepAll: () => this.setState({ sleep: !asleepAll }), sleepLabel: asleepAll ? 'Wake tabs' : 'Sleep tabs',
+      light, toggleLight: () => this.setState({ light: !light }), lightLabel: light ? 'Normal' : 'Lightweight',
+      asleep, saved: (asleepAll ? 2.9 : 2.1).toFixed(1),
+      tabs,
+      tiles: [
+        { name: 'Reading list', main: '12', tail: '.00', arrow: '↗', delta: '2.46%', color: T.green, note: 'from last week', icon: 'M6 4h12v16l-6-4-6 4z' },
+        { name: 'Downloads', main: '3', tail: '.40 GB', arrow: '↘', delta: '1.84%', color: T.green, note: 'from last week', icon: 'M12 4v11M7 10l5 5 5-5M5 20h14' },
+        { name: 'Focus today', main: '1h', tail: ' 05m', arrow: '↗', delta: '3.26%', color: T.red, note: 'from yesterday', icon: 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z' },
+        { name: 'Notes', main: '28', tail: '.00', arrow: '↘', delta: '4.21%', color: T.green, note: 'from last month', icon: 'M5 4h10l4 4v12H5zM14 4v5h5' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

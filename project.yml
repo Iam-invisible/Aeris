@@ -1,0 +1,96 @@
+# XcodeGen spec. Run scripts/bootstrap.sh to generate Wisp.xcodeproj (never edit the .xcodeproj by hand).
+name: Wisp
+options:
+  bundleIdPrefix: com.wisp
+  deploymentTarget:
+    macOS: "15.4"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "15.4"
+    # Local builds are ad-hoc signed. Developer ID signing + notarization come in phase 8.
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: YES
+    DEAD_CODE_STRIPPING: YES
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "4"
+  configs:
+    Release:
+      # Remove local object-file paths before Xcode signs the executable.
+      DEPLOYMENT_POSTPROCESSING: YES
+      STRIP_INSTALLED_PRODUCT: YES
+      STRIP_STYLE: debugging
+packages:
+  StockKit:
+    path: Packages
+targets:
+  Wisp:
+    type: application
+    platform: macOS
+    sources:
+      - App/Sources
+      - App/Resources
+      - path: build/StockCatalog.json
+        buildPhase: resources
+    dependencies:
+      - package: StockKit
+        product: StockWisp
+    settings:
+      base:
+        PRODUCT_NAME: Aeris
+        PRODUCT_BUNDLE_IDENTIFIER: com.wisp.browser
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    # The hardened runtime blocks Apple Events unless the app asks for them (the Spotify mini player).
+    entitlements:
+      path: App/Wisp.entitlements
+      properties:
+        com.apple.security.automation.apple-events: true
+        # The hardened runtime also blocks Calendar and Reminders unless asked (the due-date catcher).
+        com.apple.security.personal-information.calendars: true
+        # And camera, microphone and location, which sites ask for through WebKit (video calls, maps).
+        # Without these a signed build turns every such request down without asking.
+        com.apple.security.device.camera: true
+        com.apple.security.device.audio-input: true
+        com.apple.security.personal-information.location: true
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleName: $(PRODUCT_NAME)
+        CFBundleDisplayName: $(PRODUCT_NAME)
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        AerisReleaseTag: "v$(MARKETING_VERSION)-preview.$(CURRENT_PROJECT_VERSION)"
+        LSMinimumSystemVersion: "15.4"
+        NSPrincipalClass: NSApplication
+        LSApplicationCategoryType: public.app-category.productivity
+        # Downloaded files get the quarantine flag so Gatekeeper checks them, like Safari.
+        LSFileQuarantineEnabled: true
+        NSCameraUsageDescription: Websites you allow can use your camera, for example for video calls.
+        NSMicrophoneUsageDescription: Websites you allow can use your microphone, for example for video calls.
+        NSLocationUsageDescription: Websites you allow can use your location, for example for maps.
+        NSLocationWhenInUseUsageDescription: Websites you allow can use your location, for example for maps.
+        # The Spotify mini player plays, pauses and skips songs with Apple Events (asked on first use).
+        NSAppleEventsUsageDescription: $(PRODUCT_NAME)'s mini player can play, pause and skip songs in Spotify for you.
+        # The due-date catcher adds assignments to Reminders or Calendar (asked the first time you add one).
+        NSRemindersFullAccessUsageDescription: $(PRODUCT_NAME) adds the assignment due dates you choose to Reminders.
+        NSRemindersUsageDescription: $(PRODUCT_NAME) adds the assignment due dates you choose to Reminders.
+        NSCalendarsWriteOnlyAccessUsageDescription: $(PRODUCT_NAME) adds the assignment due dates you choose to your calendar.
+        NSCalendarsUsageDescription: $(PRODUCT_NAME) adds the assignment due dates you choose to your calendar.
+        # Lets macOS list Aeris as a default web browser.
+        CFBundleURLTypes:
+          - CFBundleURLName: Web site URL
+            CFBundleTypeRole: Viewer
+            CFBundleURLSchemes: [http, https]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: HTML document
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Default
+            LSItemContentTypes: [public.html, public.xhtml]
+          - CFBundleTypeName: Web archive
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Default
+            LSItemContentTypes: [com.apple.webarchive]

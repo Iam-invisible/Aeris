@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cobalt: the system</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1C3FD0}a:hover{color:#1532A8}
+.u{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.u:focus-visible{outline:2px solid #1C3FD0;outline-offset:2px}
+.p{transition:transform .15s,filter .15s}.p:hover{filter:brightness(1.08)}.p:active{transform:scale(.97)}
+@media (prefers-reduced-motion: reduce){.p{transition:none}}
+</style>
+</helmet>
+<div style="width:1440px;height:1020px;box-sizing:border-box;padding:72px;background:#EFF1F7;color:#0B0B0C;font-family:'Inter',system-ui,sans-serif;display:flex;flex-direction:column;gap:40px">
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px">
+    <div style="display:flex;flex-direction:column;gap:10px;max-width:820px">
+      <span style="font-size:13px;color:#6B6F76">Wisp design language · after the reel</span>
+      <h1 style="margin:0;font-family:'Inter',sans-serif;font-size:56px;font-weight:400;letter-spacing:-0.05em;line-height:1">Cobalt</h1>
+      <p style="margin:0;font-size:17px;line-height:1.5;color:#45484E">Grey canvas, white cards, two cobalt panels for what matters most, and black pills for actions. Figures are big and tight, with paler decimals.</p>
+    </div>
+    <button class="u p" style="height:42px;padding:0 20px;border-radius:999px;background:#0B0B0C;color:#FFFFFF;font-size:14px;font-weight:600">Primary action</button>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:16px;align-items:start">
+    <section style="padding:24px;border-radius:20px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E8E9EC;display:flex;flex-direction:column;gap:18px">
+      <h2 style="margin:0;font-size:15px;font-weight:600">Colour</h2>
+      <div style="height:120px;border-radius:16px;background:linear-gradient(180deg,#04133F 0%,#0A2F8C 30%,#164AC1 55%,#1B56D6 70%,#2F6BD6 100%);color:#FFFFFF;padding:16px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between">
+        <span style="font-size:13px;opacity:.85">Cobalt panel</span>
+        <span style="font-size:12px;opacity:.85">#04133F → #164AC1 → #2F6BD6, top to bottom</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(7, minmax(0, 1fr));gap:4px">
+        <sc-for list="{{ramp}}" as="c" hint-placeholder-count="7">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span aria-hidden="true" style="height:44px;border-radius:8px;background:{{c.hex}};box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)"></span>
+            <span style="font-size:11px;color:#6B6F76;text-align:center">{{c.step}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{neutrals}}" as="c" hint-placeholder-count="8">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span aria-hidden="true" style="width:28px;height:28px;border-radius:8px;flex-shrink:0;background:{{c.hex}};box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)"></span>
+            <span style="flex:1;font-size:13px;font-weight:500">{{c.name}}</span>
+            <span style="font-size:12px;color:#6B6F76;font-variant-numeric:tabular-nums">{{c.hex}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <section style="padding:24px;border-radius:20px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E8E9EC;display:flex;flex-direction:column;gap:4px">
+      <h2 style="margin:0 0 10px;font-size:15px;font-weight:600">Type: Inter, Display cut for big sizes</h2>
+      <div style="padding:12px 0;border-top:1px solid #EEEFF1;display:flex;flex-direction:column;gap:4px">
+        <span style="font-size:12px;color:#6B6F76">Headline · Inter Display 44 / 400 / −4.5%</span>
+        <span style="font-family:'Inter',sans-serif;font-size:44px;font-weight:400;letter-spacing:-0.045em;line-height:1.05">Good evening.</span>
+      </div>
+      <div style="padding:12px 0;border-top:1px solid #EEEFF1;display:flex;flex-direction:column;gap:4px">
+        <span style="font-size:12px;color:#6B6F76">Figure · Inter Display 40 / 400 · decimals #A0BDFA on blue, #A9AEB8 on white</span>
+        <span style="font-family:'Inter',sans-serif;font-size:40px;font-weight:400;letter-spacing:-0.035em;line-height:1.05">1<span style="color:#A9AEB8">.84 GB</span></span>
+      </div>
+      <div style="padding:12px 0;border-top:1px solid #EEEFF1;display:flex;flex-direction:column;gap:4px">
+        <span style="font-size:12px;color:#6B6F76">Card title · Inter 15 / 600</span>
+        <span style="font-size:15px;font-weight:600">Open tabs</span>
+      </div>
+      <div style="padding:12px 0;border-top:1px solid #EEEFF1;display:flex;flex-direction:column;gap:4px">
+        <span style="font-size:12px;color:#6B6F76">Body · Inter 14 / 400 / 1.5</span>
+        <span style="font-size:14px;line-height:1.5">Tabs you haven’t used in a while go to sleep, so they cost almost no memory.</span>
+      </div>
+      <div style="padding:12px 0;border-top:1px solid #EEEFF1;display:flex;flex-direction:column;gap:4px">
+        <span style="font-size:12px;color:#6B6F76">Caption · Inter 12–13 / 400–500</span>
+        <span style="font-size:13px;color:#6B6F76">Saturday · 6 tabs asleep</span>
+      </div>
+    </section>
+
+    <section style="padding:24px;border-radius:20px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E8E9EC;display:flex;flex-direction:column;gap:18px">
+      <h2 style="margin:0;font-size:15px;font-weight:600">Parts</h2>
+      <div style="display:flex;gap:2px;padding:4px;border-radius:999px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E8E9EC;align-self:flex-start">
+        <sc-for list="{{segs}}" as="s" hint-placeholder-count="3">
+          <button class="u p" onClick="{{s.pick}}" aria-pressed="{{s.selected}}" style="height:32px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:500;background:{{s.bg}};color:{{s.fg}}">{{s.name}}</button>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px">
+        <button class="u p" style="height:40px;padding:0 18px;border-radius:999px;background:#0B0B0C;color:#FFFFFF;font-size:14px;font-weight:600">Black pill</button>
+        <button class="u p" style="height:40px;padding:0 18px;border-radius:999px;background:#FFFFFF;color:#0B0B0C;font-size:14px;font-weight:500;box-shadow:inset 0 0 0 1px #D9DBE0">Outline</button>
+        <button class="u p" style="height:40px;padding:0 18px;border-radius:999px;background:#E8E9EC;color:#0B0B0C;font-size:14px;font-weight:500">Soft</button>
+      </div>
+      <div style="display:flex;gap:8px;padding:14px;border-radius:16px;background:#1C3FD0">
+        <button class="u p" style="flex:1;height:38px;border-radius:999px;background:#FFFFFF;color:#0B0B0C;font-size:13px;font-weight:600">On cobalt</button>
+        <button class="u p" style="flex:1;height:38px;border-radius:999px;color:#FFFFFF;font-size:13px;font-weight:600;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)">Ghost</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <span style="font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;background:#E6F6EC;color:#12804A">Playing</span>
+        <span style="font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;background:#EEF0FF;color:#1C3FD0">Active</span>
+        <span style="font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;background:#FFF3E6;color:#B4560F">Asleep</span>
+        <span style="font-size:12px;font-weight:500;padding:3px 10px;border-radius:999px;background:#FDECEC;color:#C4262E">Blocked</span>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;background:#FFFFFF;box-shadow:inset 0 0 0 1px #E3E6EE;color:#6B6F76;font-size:13px">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <input aria-label="Search" placeholder="Search pill" style="all:unset;flex:1;min-width:0;color:#0B0B0C">
+      </label>
+      <div style="display:flex;flex-direction:column;gap:10px;padding-top:6px;border-top:1px solid #EEEFF1">
+        <h3 style="margin:4px 0 0;font-size:13px;font-weight:600">Rules</h3>
+        <sc-for list="{{rules}}" as="r" hint-placeholder-count="4">
+          <span style="font-size:13px;line-height:1.45;color:#45484E">{{r}}</span>
+        </sc-for>
+      </div>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1020}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const seg = st.seg || 'Personal';
+    return {
+      ramp: [['50', '#EAF0FC'], ['100', '#A7C4FF'], ['200', '#A0BDFA'], ['300', '#6D96F8'], ['500', '#1B56D6'], ['700', '#0A2F8C'], ['900', '#04133F']].map((c) => ({ step: c[0], hex: c[1] })),
+      neutrals: [['Ink', '#0B0B0C'], ['Body', '#45484E'], ['Muted', '#6B6F76'], ['Line', '#E8E9EC'], ['Canvas', '#EFF1F7'], ['Card', '#FFFFFF'], ['Green text', '#12804A'], ['Red text', '#C4262E']].map((c) => ({ name: c[0], hex: c[1] })),
+      segs: ['Personal', 'Work', 'Study'].map((name) => ({ name, selected: name === seg, bg: name === seg ? '#0B0B0C' : 'transparent', fg: name === seg ? '#FFFFFF' : '#45484E', pick: () => this.setState({ seg: name }) })),
+      rules: [
+        'Cobalt is for the one or two panels that matter most. Everything else is a white card, 12 px corners, 8 px apart.',
+        'Actions are black pills. On cobalt they turn white.',
+        'Figures are big Inter Display at regular weight; decimals and units go paler.',
+        'Status is a soft chip: green playing, blue active, orange asleep, red blocked.'
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

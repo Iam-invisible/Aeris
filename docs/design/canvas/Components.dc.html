@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Haze: surfaces and parts</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#55555C}a:hover{color:#0A0A0B}
+.b{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.b:focus-visible{outline:2px solid #0A0A0B;outline-offset:2px}
+.b{transition:filter .15s,transform .15s}.b:hover{filter:brightness(1.07)}.b:active{transform:scale(.97)}
+.knob{transition:left .2s ease}
+@media (prefers-reduced-motion: reduce){.b,.knob{transition:none}}
+</style>
+</helmet>
+<div style="width:1440px;height:1180px;box-sizing:border-box;padding:72px;background:#F6F6F7;color:#0A0A0B;font-family:'Mona Sans',system-ui,sans-serif;display:flex;flex-direction:column;gap:44px">
+  <div style="display:flex;flex-direction:column;gap:14px;max-width:820px">
+    <p style="margin:0;font-family:'Martian Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#5C5C63">Surfaces and parts</p>
+    <h1 style="margin:0;font-size:48px;line-height:1.08;font-weight:600;letter-spacing:-0.035em;font-stretch:115%">Three kinds of glass over one soft haze.</h1>
+  </div>
+
+  <div style="position:relative;height:300px;border-radius:28px;overflow:hidden;background:#FFFFFF">
+    <div aria-hidden="true" style="position:absolute;width:520px;height:520px;left:-60px;top:-180px;border-radius:999px;background:{{core}};filter:blur(90px);opacity:.6"></div>
+    <div aria-hidden="true" style="position:absolute;width:420px;height:420px;left:620px;top:40px;border-radius:999px;background:{{core}};filter:blur(100px);opacity:.38"></div>
+    <div aria-hidden="true" style="position:absolute;width:360px;height:360px;right:-80px;top:-120px;border-radius:999px;background:#0A0A0B;filter:blur(110px);opacity:.12"></div>
+    <div style="position:absolute;inset:40px;display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:24px">
+      <sc-for list="{{glasses}}" as="g" hint-placeholder-count="3">
+        <div style="border-radius:20px;padding:24px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;background:{{g.fill}};backdrop-filter:{{g.filter}};-webkit-backdrop-filter:{{g.filter}};box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 20px 40px -24px rgba(0,0,0,.3)">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <span style="font-size:22px;font-weight:600;letter-spacing:-0.015em">{{g.name}}</span>
+            <span style="font-size:14px;line-height:1.45;color:#3A3A40">{{g.use}}</span>
+          </div>
+          <span style="font-family:'Martian Mono',monospace;font-size:12px;color:#3A3A40">{{g.spec}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:24px;align-items:start">
+    <div style="border-radius:20px;background:#FFFFFF;padding:28px;display:flex;flex-direction:column;gap:22px">
+      <h2 style="margin:0;font-size:15px;font-weight:600">Radius</h2>
+      <div style="display:flex;gap:10px;align-items:flex-end">
+        <sc-for list="{{radii}}" as="r" hint-placeholder-count="6">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+            <span aria-hidden="true" style="width:48px;height:48px;background:#F0F0F2;box-shadow:inset 0 0 0 1.5px #0A0A0B;border-radius:{{r.css}}"></span>
+            <span style="font-family:'Martian Mono',monospace;font-size:11px;color:#5C5C63">{{r.label}}</span>
+          </div>
+        </sc-for>
+      </div>
+      <h2 style="margin:0;font-size:15px;font-weight:600">Spacing</h2>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <sc-for list="{{space}}" as="s" hint-placeholder-count="7">
+          <div style="display:flex;align-items:center;gap:12px">
+            <span style="width:28px;font-family:'Martian Mono',monospace;font-size:11px;color:#5C5C63">{{s.label}}</span>
+            <span aria-hidden="true" style="height:8px;border-radius:2px;background:#0A0A0B;width:{{s.w}}"></span>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="border-radius:20px;background:#FFFFFF;padding:28px;display:flex;flex-direction:column;gap:20px">
+      <h2 style="margin:0;font-size:15px;font-weight:600">Controls</h2>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <button class="b" style="height:40px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:600;background:{{core}};color:{{onCore}}">Primary</button>
+        <button class="b" style="height:40px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:600;background:#0A0A0B;color:#FFFFFF">Ink</button>
+        <button class="b" style="height:40px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:500;box-shadow:inset 0 0 0 1px #D4D4D8">Secondary</button>
+        <button class="b" aria-label="Reload" style="width:40px;height:40px;border-radius:12px;background:#F0F0F2">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A0A0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"></path><path d="M20 4v7h-7"></path></svg>
+        </button>
+      </div>
+      <label style="display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:500">Space name
+        <input placeholder="Click to see the focus ring" onFocus="{{focusOn}}" onBlur="{{focusOff}}" style="height:44px;border:none;border-radius:12px;padding:0 14px;font:inherit;font-size:14px;font-weight:400;color:#0A0A0B;background:#F6F6F7;box-shadow:{{fieldRing}};outline:none;transition:box-shadow .2s">
+      </label>
+      <button class="b" role="switch" aria-checked="{{on}}" onClick="{{toggle}}" style="justify-content:space-between;height:44px;width:100%">
+        <span style="font-size:14px">Block trackers · {{onLabel}}</span>
+        <span aria-hidden="true" style="width:40px;height:24px;border-radius:999px;background:{{track}};position:relative;display:block;transition:background .2s"><span class="knob" style="position:absolute;left:{{knob}};top:2px;width:20px;height:20px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.2)"></span></span>
+      </button>
+      <div role="group" aria-label="Motion" style="display:flex;gap:4px;padding:4px;border-radius:999px;background:#F0F0F2">
+        <sc-for list="{{motions}}" as="m" hint-placeholder-count="3">
+          <button class="b" onClick="{{m.pick}}" aria-pressed="{{m.selected}}" style="flex:1;height:34px;border-radius:999px;font-size:13px;font-weight:{{m.weight}};color:{{m.color}};background:{{m.bg}};box-shadow:{{m.shadow}}">{{m.name}}</button>
+        </sc-for>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:#45454B">New tab
+        <span style="font-family:'Martian Mono',monospace;font-size:12px;padding:3px 7px;border-radius:6px;box-shadow:inset 0 0 0 1px #D4D4D8;color:#0A0A0B">⌘</span>
+        <span style="font-family:'Martian Mono',monospace;font-size:12px;padding:3px 7px;border-radius:6px;box-shadow:inset 0 0 0 1px #D4D4D8;color:#0A0A0B">T</span>
+      </div>
+    </div>
+
+    <div style="border-radius:20px;background:#0A0A0B;color:#FFFFFF;padding:28px;display:flex;flex-direction:column;gap:18px">
+      <h2 style="margin:0;font-size:15px;font-weight:600">The rules</h2>
+      <sc-for list="{{rules}}" as="r" hint-placeholder-count="5">
+        <div style="display:flex;gap:14px">
+          <span style="font-family:'Martian Mono',monospace;font-size:12px;color:#A1A1AA;padding-top:2px">{{r.n}}</span>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <span style="font-size:14px;font-weight:600">{{r.t}}</span>
+            <span style="font-size:13px;line-height:1.5;color:#B4B4BB">{{r.d}}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"core":{"editor":"color","default":"#1A2BFF","options":["#1A2BFF","#FF2E93","#C65A3A","#135D66"]},"$preview":{"width":1440,"height":1180}}'>
+function rgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+function lum(h) { const w = [0.2126, 0.7152, 0.0722]; return rgb(h).reduce((a, v, i) => { v /= 255; return a + w[i] * (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)); }, 0); }
+class Component extends DCLogic {
+  renderVals() {
+    const core = this.props.core ?? '#1A2BFF';
+    const c = rgb(core);
+    const L = lum(core);
+    const onCore = (1.05 / (L + 0.05)) >= ((L + 0.05) / (lum('#0A0A0B') + 0.05)) ? '#FFFFFF' : '#0A0A0B';
+    const st = this.state || {};
+    const on = st.on !== false;
+    const motion = st.motion || 'Default';
+    return {
+      core, onCore,
+      on, onLabel: on ? 'on' : 'off', toggle: () => this.setState({ on: !on }),
+      track: on ? core : '#C9C9CF', knob: on ? '18px' : '2px',
+      motions: ['Calm', 'Default', 'Snappy'].map((name) => ({ name, selected: name === motion, weight: name === motion ? 600 : 500, color: name === motion ? '#0A0A0B' : '#45454B', bg: name === motion ? '#FFFFFF' : 'transparent', shadow: name === motion ? '0 1px 3px rgba(0,0,0,.12)' : 'none', pick: () => this.setState({ motion: name }) })),
+      focusOn: () => this.setState({ focus: true }), focusOff: () => this.setState({ focus: false }),
+      fieldRing: st.focus ? '0 0 0 1.5px ' + core + ',0 0 0 6px rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',.25)' : 'inset 0 0 0 1px #E3E3E6',
+      ring: 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',.22)',
+      glasses: [
+        { name: 'Veil', use: 'Menus, tooltips, the command bar. Clear enough to read at a glance.', spec: 'blur 12 · white 78% · edge 70%', fill: 'rgba(255,255,255,.78)', filter: 'blur(12px) saturate(1.4)' },
+        { name: 'Frost', use: 'The sidebar and sheets. The haze shows through as a soft tint.', spec: 'blur 28 · white 55% · edge 70%', fill: 'rgba(255,255,255,.55)', filter: 'blur(28px) saturate(1.5)' },
+        { name: 'Mist', use: 'The new tab and empty states, where the haze is the picture.', spec: 'blur 48 · white 32% · edge 70%', fill: 'rgba(255,255,255,.32)', filter: 'blur(48px) saturate(1.6)' }
+      ],
+      radii: [6, 10, 14, 20, 28].map((r) => ({ css: r + 'px', label: String(r) })).concat([{ css: '999px', label: 'pill' }]),
+      space: [4, 8, 12, 16, 24, 32, 48].map((s) => ({ label: String(s), w: (s * 4) + 'px' })),
+      rules: [
+        { n: '01', t: 'Colour is the haze', d: 'The core colour blurs behind glass. Controls stay ink on white.' },
+        { n: '02', t: 'One accent per screen', d: 'The primary action, the focus ring or the on switch. Never all three loud at once.' },
+        { n: '03', t: 'True black, clean white', d: 'No mid-grey panels. Grey is only for secondary text and hairlines.' },
+        { n: '04', t: 'Blur, don’t shadow', d: 'Depth comes from glass and haze. Shadows stay short and soft.' },
+        { n: '05', t: 'Haze is still at rest', d: 'It drifts only on brand screens, and stops with Reduce Motion or Low Power.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cobalt: Wisp new tab</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#0B0B0C}a:hover{color:#45484E}
+.u{all:unset;box-sizing:border-box;cursor:pointer}
+.u:focus-visible{outline:2px solid #164AC1;outline-offset:2px}
+.p{transition:transform .15s,filter .15s}.p:hover{filter:brightness(1.06)}.p:active{transform:scale(.97)}
+.bar:hover{opacity:1 !important}
+.row:hover{background:#F6F7FA}
+@media (prefers-reduced-motion: reduce){.p{transition:none}}
+</style>
+</helmet>
+<div style="min-height:900px;box-sizing:border-box;padding:24px;background:#EFF1F7;color:#0B0B0C;font-family:'Inter',system-ui,sans-serif;font-size:13px">
+<div style="max-width:1320px;margin:0 auto;display:flex;flex-direction:column;gap:8px">
+
+  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-bottom:16px">
+    <div style="flex:1 1 120px">
+      <svg role="img" aria-label="Wisp" width="30" height="30" viewBox="0 0 28 28"><rect width="28" height="28" rx="8" fill="#0B0B0C"></rect><path d="M7 11c4-3 8 3 14 0M7 17c4-3 8 3 14 0" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path></svg>
+    </div>
+    <nav aria-label="Spaces" style="display:flex;gap:2px;padding:3px;border-radius:999px;background:#FFFFFF">
+      <sc-for list="{{spaces}}" as="s" hint-placeholder-count="5">
+        <button class="u p" onClick="{{s.pick}}" aria-pressed="{{s.selected}}" style="height:30px;padding:0 18px;border-radius:999px;font-size:12px;font-weight:500;background:{{s.bg}};color:{{s.fg}}">{{s.name}}</button>
+      </sc-for>
+    </nav>
+    <div style="flex:1 1 120px;display:flex;justify-content:flex-end;align-items:center;gap:8px">
+      <button class="u p" aria-label="Shields report" style="width:34px;height:34px;border-radius:999px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;position:relative">
+        <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path></svg>
+        <span aria-hidden="true" style="position:absolute;top:7px;right:8px;width:6px;height:6px;border-radius:999px;background:#E5484D"></span>
+      </button>
+      <span aria-hidden="true" style="width:34px;height:34px;border-radius:999px;background:linear-gradient(180deg,#A0BDFA,#164AC1)"></span>
+    </div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:12px">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <span style="font-size:11px;color:#3A3D44">{{subline}}</span>
+      <h1 style="margin:0;font-size:40px;font-weight:400;letter-spacing:-0.05em;line-height:1">{{greeting}}</h1>
+    </div>
+    <button class="u p" style="display:flex;align-items:center;gap:8px;height:34px;padding:0 18px;border-radius:999px;background:#0B0B0C;color:#FFFFFF;font-size:12px;font-weight:500">
+      <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>New tab
+    </button>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:8px">
+    <section style="flex:1 1 520px;min-width:0;box-sizing:border-box;padding:20px;border-radius:12px;color:#FFFFFF;background:linear-gradient(180deg,#04133F 0%,#0A2F8C 30%,#164AC1 55%,#1B56D6 70%,#2F6BD6 100%);display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h2 style="margin:0;font-size:13px;font-weight:500">Trackers blocked</h2>
+          <p style="margin:0;font-size:34px;font-weight:400;letter-spacing:-0.04em;line-height:1">{{blocked}}<span style="color:#A0BDFA">{{blockedTail}}</span></p>
+          <span style="align-self:flex-start;font-size:10px;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.14)">↗ {{delta}} this month</span>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="u p" onClick="{{cycleRange}}" style="height:28px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:11px;display:flex;align-items:center;gap:6px">{{range}} <span aria-hidden="true">⌄</span></button>
+          <button class="u p" aria-label="Export" style="width:28px;height:28px;border-radius:999px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center">
+            <svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"></path></svg>
+          </button>
+        </div>
+      </div>
+      <div style="position:relative;display:flex;gap:10px">
+        <div aria-hidden="true" style="width:28px;display:flex;flex-direction:column;justify-content:space-between;height:130px;font-size:9px;color:rgba(255,255,255,.7)"><span>{{yA}}</span><span>{{yB}}</span><span>{{yC}}</span><span>{{yD}}</span></div>
+        <div style="position:relative;flex:1;height:130px;display:flex;align-items:flex-end;gap:2px">
+          <sc-for list="{{bars}}" as="b" hint-placeholder-count="60">
+            <button class="u bar" onClick="{{b.pick}}" aria-label="{{b.label}}" aria-pressed="{{b.selected}}" style="flex:1;height:{{b.h}};border-radius:2px 2px 0 0;background:#FFFFFF;opacity:{{b.o}}"></button>
+          </sc-for>
+          <div aria-hidden="true" style="position:absolute;bottom:0;left:{{tipLeft}};height:100%;border-left:1px dashed rgba(255,255,255,.8)"></div>
+          <div style="position:absolute;top:-6px;left:{{tipBox}};transform:translateX(-50%);padding:8px 10px;border-radius:8px;background:#FFFFFF;color:#0B0B0C;box-shadow:0 6px 16px rgba(4,19,63,.3);display:flex;flex-direction:column;gap:2px;white-space:nowrap">
+            <span style="display:flex;align-items:center;gap:6px;font-size:15px;letter-spacing:-0.02em">{{tipValue}} <span style="font-size:9px;font-weight:600;padding:2px 6px;border-radius:999px;background:#0B0B0C;color:#FFFFFF">↗ {{tipDelta}}</span></span>
+            <span style="font-size:10px;color:#6B6F76">{{tipDay}}</span>
+          </div>
+        </div>
+      </div>
+      <div aria-hidden="true" style="display:flex;justify-content:space-between;padding-left:38px;font-size:9px;color:rgba(255,255,255,.75)"><span>{{axis0}}</span><span>{{axis1}}</span><span>{{axis2}}</span><span>Today</span></div>
+    </section>
+
+    <section style="flex:0.75 1 340px;min-width:0;box-sizing:border-box;padding:20px 20px 0;border-radius:12px;color:#FFFFFF;background:linear-gradient(180deg,#04133F 0%,#0A2F8C 30%,#164AC1 55%,#1B56D6 70%,#2F6BD6 100%);display:flex;flex-direction:column;gap:12px;overflow:hidden">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <h2 style="margin:0;font-size:13px;font-weight:500">Memory in use</h2>
+          <p style="margin:0;font-size:34px;font-weight:400;letter-spacing:-0.04em;line-height:1">{{memMain}}<span style="color:#A0BDFA">{{memTail}} GB</span></p>
+        </div>
+        <div style="display:flex;gap:6px">
+          <span style="height:28px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.14);font-size:11px;display:flex;align-items:center">All tabs</span>
+          <button class="u p" aria-label="Add a tab" style="width:28px;height:28px;border-radius:999px;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;font-size:15px">+</button>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:10px">
+        <span style="padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.14)">{{memDelta}}</span>
+        <span style="opacity:.85">Limit: 4.00 GB</span>
+      </div>
+      <div style="display:flex;gap:6px;align-items:center">
+        <button class="u p" onClick="{{sleepAll}}" style="flex:1;height:34px;border-radius:999px;background:#FFFFFF;color:#0B0B0C;font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px"><span aria-hidden="true">↗</span>{{sleepLabel}}</button>
+        <button class="u p" onClick="{{toggleLight}}" aria-label="Swap modes" style="width:34px;height:34px;border-radius:999px;background:#FFFFFF;color:#0B0B0C;display:flex;align-items:center;justify-content:center;font-size:13px">⇅</button>
+        <button class="u p" onClick="{{toggleLight}}" aria-pressed="{{light}}" style="flex:1;height:34px;border-radius:999px;background:#FFFFFF;color:#0B0B0C;font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px"><span aria-hidden="true">↘</span>{{lightLabel}}</button>
+      </div>
+      <div style="position:relative;margin-top:auto;height:96px">
+        <div aria-hidden="true" style="position:absolute;left:44px;right:44px;top:0;height:40px;border-radius:12px 12px 0 0;background:#6D96F8"></div>
+        <div aria-hidden="true" style="position:absolute;left:22px;right:22px;top:12px;height:40px;border-radius:12px 12px 0 0;background:#A7C4FF"></div>
+        <div style="position:absolute;left:0;right:0;top:26px;bottom:0;border-radius:12px 12px 0 0;background:#FFFFFF;color:#0B0B0C;padding:0 16px;display:flex;align-items:center;justify-content:space-between">
+          <span style="font-size:12px;letter-spacing:.04em"><span style="letter-spacing:.2em">••••</span> {{asleep}} asleep · {{saved}} GB saved</span>
+          <span style="font-weight:800;font-style:italic;font-size:17px;letter-spacing:-0.02em;color:#0A2F8C">WISP</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:8px">
+    <section style="flex:1 1 520px;min-width:0;box-sizing:border-box;padding:20px;border-radius:12px;background:#FFFFFF;display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:6px">
+        <h2 style="margin:0;font-size:13px;font-weight:500">Recent tabs</h2>
+        <a href="#" style="font-size:11px;font-weight:500;text-decoration:none">View all</a>
+      </div>
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+        <div class="row" style="display:grid;grid-template-columns:34px minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr) 72px;align-items:center;gap:14px;padding:10px 6px;margin:0 -6px;border-radius:10px">
+          <span aria-hidden="true" style="width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;background:#F1F2F5;color:{{t.ink}}">{{t.initial}}</span>
+          <div style="min-width:0;display:flex;flex-direction:column;gap:3px">
+            <span style="font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{t.title}}</span>
+            <span style="font-size:10px;color:#6B6F76">{{t.when}}</span>
+          </div>
+          <span style="justify-self:start;font-size:10px;font-weight:500;padding:3px 9px;border-radius:999px;background:{{t.chipBg}};color:{{t.chipFg}}">{{t.status}}</span>
+          <span style="font-size:10px;color:#6B6F76;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><span style="letter-spacing:.15em">••••</span> {{t.site}}</span>
+          <span style="text-align:right;font-size:12px;font-weight:500;font-variant-numeric:tabular-nums;color:{{t.memColor}}">{{t.mem}}</span>
+        </div>
+      </sc-for>
+    </section>
+
+    <div style="flex:0.75 1 340px;min-width:0;display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px">
+      <sc-for list="{{tiles}}" as="k" hint-placeholder-count="4">
+        <section style="box-sizing:border-box;padding:16px;border-radius:12px;background:#FFFFFF;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <h2 style="margin:0;font-size:12px;font-weight:500">{{k.name}}</h2>
+            <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#0B0B0C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{k.icon}}"></path></svg>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <p style="margin:0;font-size:26px;font-weight:400;letter-spacing:-0.04em;line-height:1.1">{{k.main}}<span style="color:#A9AEB8">{{k.tail}}</span></p>
+            <span style="font-size:9px;color:#6B6F76"><span style="color:{{k.color}}">{{k.arrow}} {{k.delta}}</span> {{k.note}}</span>
+          </div>
+        </section>
+      </sc-for>
+    </div>
+  </div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+const SPACES = {
+  Personal: { greeting: 'Good evening.', base: 120, seed: 3 },
+  Work: { greeting: 'Back to work.', base: 210, seed: 7 },
+  Study: { greeting: 'Ready to focus?', base: 60, seed: 11 },
+  Shopping: { greeting: 'Just browsing.', base: 260, seed: 5 },
+  Travel: { greeting: 'Where to next?', base: 150, seed: 13 }
+};
+const RANGES = [['Year', 52, 'week', 7], ['Month', 30, 'day', 1], ['Week', 7, 'day', 1]];
+const TABS = [
+  { title: 'Spotify', when: 'Today, 09:42', site: 'open.spotify.com', initial: 'S', ink: '#12804A', mem: 0.31, status: 'Playing' },
+  { title: 'Design review', when: 'Today, 08:15', site: 'figma.example.com', initial: 'D', ink: '#164AC1', mem: 0.62, status: 'Active' },
+  { title: 'WebKit docs', when: 'Yesterday, 18:25', site: 'webkit.org', initial: 'W', ink: '#45484E', mem: 0.18, status: 'Asleep' },
+  { title: 'Inbox', when: 'Yesterday, 16:02', site: 'mail.example.com', initial: 'I', ink: '#B4560F', mem: 0.41, status: 'Active' }
+];
+const CHIP = { Playing: ['#E7F5EE', '#1F7A4D'], Active: ['#EAF0FC', '#164AC1'], Asleep: ['#FDF1E3', '#9A5B12'] };
+function fmt(v) { return v >= 1000 ? (v / 1000).toFixed(1) + 'k' : String(Math.round(v)); }
+function split(n, d) { const s = n.toFixed(d); const i = s.indexOf('.'); return i < 0 ? [s, ''] : [s.slice(0, i), s.slice(i)]; }
+function series(base, seed, n) { const out = []; for (let i = 0; i < n; i++) { const w = Math.sin((i + seed) * 1.7) * 0.35 + Math.sin((i + seed) * 0.31) * 0.25; out.push(Math.round(base * (1 + w) + i * base * 0.012)); } return out; }
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const spaceName = st.space || 'Personal';
+    const sp = SPACES[spaceName];
+    const r = RANGES[st.range || 0];
+    const data = series(sp.base, sp.seed, r[1]).map((v) => v * r[3]);
+    const day = st.day == null || st.day >= data.length ? Math.round(data.length * 0.55) : st.day;
+    const max = Math.max.apply(null, data);
+    const total = data.reduce((a, v) => a + v, 0);
+    const asleepAll = !!st.sleep;
+    const light = !!st.light;
+    const tabs = TABS.map((t) => {
+      const status = asleepAll && t.status !== 'Playing' ? 'Asleep' : t.status;
+      const mem = status === 'Asleep' ? 0.02 : t.mem;
+      return { ...t, status, raw: mem, mem: mem.toFixed(2) + ' GB', memColor: mem >= 0.5 ? '#A3263A' : '#0B0B0C', chipBg: CHIP[status][0], chipFg: CHIP[status][1] };
+    });
+    let mem = tabs.reduce((a, t) => a + t.raw, 0.32);
+    if (light) mem *= 0.7;
+    const m = split(mem, 2);
+    const asleep = tabs.filter((t) => t.status === 'Asleep').length + 4;
+    const unit = r[2];
+    const ago = (i) => (data.length - 1 - i);
+    const label = (i) => ago(i) === 0 ? 'Today' : ago(i) + ' ' + unit + (ago(i) === 1 ? '' : 's') + ' ago';
+    const pct = (v) => (((v + 0.5) / data.length) * 100).toFixed(2) + '%';
+    return {
+      spaces: Object.keys(SPACES).map((name) => ({ name, selected: name === spaceName, bg: name === spaceName ? '#0B0B0C' : 'transparent', fg: name === spaceName ? '#FFFFFF' : '#0B0B0C', pick: () => this.setState({ space: name, day: null }) })),
+      yA: fmt(max), yB: fmt(max * 0.75), yC: fmt(max * 0.5), yD: fmt(max * 0.25),
+      greeting: sp.greeting,
+      subline: 'Take control of your tabs with real-time insights',
+      blocked: total.toLocaleString('en-US'), blockedTail: ' total',
+      delta: '2.46%',
+      range: r[0], cycleRange: () => this.setState({ range: ((st.range || 0) + 1) % RANGES.length, day: null }),
+      bars: data.map((v, i) => ({ h: Math.round(18 + (v / max) * 72) + '%', o: i === day ? 1 : 0.82, label: label(i) + ': ' + v + ' blocked', selected: i === day, pick: () => this.setState({ day: i }) })),
+      tipLeft: pct(day), tipBox: Math.min(84, Math.max(14, ((day + 0.5) / data.length) * 100)).toFixed(2) + '%',
+      tipValue: data[day].toLocaleString('en-US'), tipDelta: (((data[day] - data[Math.max(0, day - 1)]) / data[Math.max(0, day - 1)]) * 100).toFixed(2).replace('-', '') + '%',
+      tipDay: 'for ' + label(day).toLowerCase(),
+      axis0: label(0), axis1: label(Math.round(data.length / 3)), axis2: label(Math.round((data.length * 2) / 3)),
+      memMain: m[0], memTail: m[1],
+      memDelta: light ? '↘ Lightweight Mode on' : '↗ 2.46% this week',
+      sleepAll: () => this.setState({ sleep: !asleepAll }), sleepLabel: asleepAll ? 'Wake tabs' : 'Sleep tabs',
+      light, toggleLight: () => this.setState({ light: !light }), lightLabel: light ? 'Normal' : 'Lightweight',
+      asleep, saved: (asleepAll ? 2.9 : 2.1).toFixed(1),
+      tabs,
+      tiles: [
+        { name: 'Reading list', main: '12', tail: '.00', arrow: '↗', delta: '2.46%', color: '#1F7A4D', note: 'from last week', icon: 'M6 4h12v16l-6-4-6 4z' },
+        { name: 'Downloads', main: '3', tail: '.40 GB', arrow: '↘', delta: '1.84%', color: '#1F7A4D', note: 'from last week', icon: 'M12 4v11M7 10l5 5 5-5M5 20h14' },
+        { name: 'Focus today', main: '1h', tail: ' 05m', arrow: '↗', delta: '3.26%', color: '#A3263A', note: 'from yesterday', icon: 'M12 7v5l3 2M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z' },
+        { name: 'Notes', main: '28', tail: '.00', arrow: '↘', delta: '4.21%', color: '#1F7A4D', note: 'from last month', icon: 'M5 4h10l4 4v12H5zM14 4v5h5' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

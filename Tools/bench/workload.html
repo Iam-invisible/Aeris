@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<title>Aeris browser comparison</title>
+<style>
+body{font:16px system-ui;color:#182d33;background:#f4f7f6;margin:24px}
+header,main{width:820px;margin:auto}header{display:flex;align-items:center;justify-content:space-between}
+h1{font-size:20px}main{height:510px;overflow:auto;background:white;padding:20px;contain:strict}
+p{line-height:1.6}table{width:100%;border-collapse:collapse}td{padding:6px;border-bottom:1px solid #dfe5e3}
+article{display:grid;gap:12px;grid-template-columns:repeat(4,1fr)}svg{display:block;width:182px;height:118px}
+</style>
+<header><h1>Aeris browser comparison</h1><span id="status">Preparing local pages…</span></header>
+<main></main>
+<script>
+const main = document.querySelector('main'), label = document.querySelector('#status')
+const rows = Array.from({length: 650}, (_,i)=>({course:'Course '+(i%25+1), item:i, score:(i*41)%101}))
+const table = list=>'<table>'+list.map(r=>'<tr><td>'+r.course+'</td><td>Assignment '+r.item+'</td><td>'+r.score+'%</td></tr>').join('')+'</table>'
+const article = Array.from({length:120}, (_,i)=>'<h2>Section '+(i+1)+'</h2><p>'+
+   'Evaporation transfers water into the atmosphere. Condensation returns it to liquid droplets. '.repeat(5)+'</p>').join('')
+const cards = '<article>'+Array.from({length:80},(_,i)=>'<section><svg viewBox="0 0 182 118">'+
+  Array.from({length:36},(_,j)=>'<rect x="'+j*5+'" y="'+((j*19+i)%80)+'" width="4" height="120" fill="hsl('+(i*5+j)+',45%,45%)"/>').join('')+
+  '</svg><p>Station '+(i+1)+'</p></section>').join('')+'</article>'
+function layout() { return main.lastElementChild.getBoundingClientRect().height + main.scrollHeight }
+function reading() {
+  main.innerHTML=article
+  layout()
+  main.style.fontSize='19px'
+  main.scrollTop=main.scrollHeight/2
+  layout()
+  main.style.fontSize='16px'
+  main.scrollTop=0
+  layout()
+}
+function grades() {
+  main.innerHTML=table(rows)
+  layout()
+  main.innerHTML=table(rows.filter(r=>r.score>=50).sort((a,b)=>b.score-a.score))
+  layout()
+}
+function gallery() {
+  main.innerHTML=cards
+  layout()
+  main.firstChild.style.gridTemplateColumns='repeat(3,1fr)'
+  layout()
+}
+async function run() {
+  const samples={reading:[], grades:[], gallery:[]}
+  let hidden=false
+  document.addEventListener('visibilitychange',()=>{if(document.hidden) hidden=true})
+  for(let i=0; i<=7; i++) {
+    for (const action of [reading,grades,gallery]) {
+      await new Promise(requestAnimationFrame)
+      if (document.hidden || hidden) throw Error('The benchmark lost foreground visibility. Repeat this run.')
+      main.replaceChildren()
+      main.scrollTop=0
+      void main.offsetHeight
+      label.textContent=i ? 'Round '+i+' of 7' : 'Warming up…'
+      const start=performance.now()
+      action()
+      const elapsed=performance.now()-start
+      if(i) samples[action.name].push(elapsed)
+    }
+  }
+  const response=await fetch(location.pathname,{method:'POST',body:JSON.stringify(samples)})
+  if(!response.ok) throw Error('Unable to save the measurements.')
+  label.textContent='Finished · You can close this tab.'
+}
+window.addEventListener('load',()=>run().catch(e=>{label.textContent=e.message;fetch(location.pathname,{method:'POST',body:JSON.stringify({failed:true})})}))
+</script></html>
